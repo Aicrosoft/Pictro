@@ -1,0 +1,6704 @@
+/* Pictro - Photoshop Authentic 4 Interface Color Themes */
+:root,
+:root[data-theme="dark"] {
+  --bg-app: #1e1e1e;
+  --bg-menu: #222222;
+  --bg-panel: #282828;
+  --bg-panel-header: #222222;
+  --bg-input: #181818;
+  --bg-hover: #383838;
+  --bg-active: #0060df;
+  --bg-selected: #334460;
+  --accent: #2680eb;
+  --accent-hover: #3d94ff;
+  --border-color: #333333;
+  --border-light: #444444;
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --text-bright: #ffffff;
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+:root[data-theme="medium-dark"] {
+  --bg-app: #383838;
+  --bg-menu: #343434;
+  --bg-panel: #444444;
+  --bg-panel-header: #343434;
+  --bg-input: #2a2a2a;
+  --bg-hover: #505050;
+  --bg-active: #0060df;
+  --bg-selected: #3a4b68;
+  --accent: #2680eb;
+  --accent-hover: #3d94ff;
+  --border-color: #2c2c2c;
+  --border-light: #525252;
+  --text-main: #f1f5f9;
+  --text-muted: #cbd5e1;
+  --text-bright: #ffffff;
+}
+
+:root[data-theme="light"] {
+  --bg-app: #f5f5f7;
+  --bg-menu: #ffffff;
+  --bg-panel: #ffffff;
+  --bg-panel-header: #f8f9fa;
+  --bg-input: #ffffff;
+  --bg-hover: #f3f4f6;
+  --bg-active: #2563eb;
+  --bg-selected: #e0e7ff;
+  --accent: #2563eb;
+  --accent-hover: #3b82f6;
+  --border-color: #e2e8f0;
+  --border-light: #e5e7eb;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-bright: #0f172a;
+}
+
+
+
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+
+
+
+
+body,
+html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-family);
+  font-size: 12px;
+  color: var(--text-main);
+  background-color: var(--bg-app);
+}
+
+
+
+
+
+/* App Container Layout */
+#app-container {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+}
+
+
+
+
+
+/* 1. Top Menu Bar */
+.menu-bar {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  background-color: var(--bg-menu);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 8px;
+  position: relative;
+  z-index: 2000;
+}
+
+
+
+
+
+.app-logo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  font-size: 13px;
+  color: #38bdf8;
+  margin-right: 16px;
+  letter-spacing: 0.5px;
+  user-select: none;
+}
+
+.app-logo-img {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.app-logo svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+
+
+
+
+.menu-items {
+  display: flex;
+  height: 100%;
+}
+
+
+
+
+
+.menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  height: 100%;
+  cursor: pointer;
+  transition: background-color 0.1s;
+}
+
+
+
+
+
+.menu-item:hover,
+.menu-item.active {
+  background-color: var(--bg-hover);
+  color: var(--text-bright);
+}
+
+/* Photopea 经典右侧功能区 (Right Utility Links) */
+.menu-right-links {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+}
+
+.menu-link-btn {
+  background: transparent;
+  border: none;
+  color: #999999;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 3px;
+  transition: all 0.1s;
+}
+
+.menu-link-btn:hover {
+  background-color: #333333;
+  color: #ffffff;
+}
+
+.menu-icon-btn {
+  background: transparent;
+  border: none;
+  color: #999999;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.1s;
+}
+
+.menu-icon-btn:hover {
+  background-color: #333333;
+  color: #ffffff;
+}
+
+
+
+
+
+.menu-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 180px;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+  padding: 4px 0;
+  display: none;
+  z-index: 2500;
+  border-radius: 2px;
+}
+
+
+
+
+
+.menu-item.active .menu-dropdown {
+  display: block;
+}
+
+
+
+
+
+.menu-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 14px;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+
+
+
+
+.menu-entry:hover {
+  background-color: var(--accent);
+  color: #fff;
+}
+
+
+
+
+
+.menu-entry.disabled {
+  color: var(--text-muted);
+  cursor: default;
+}
+
+
+
+
+.menu-entry.disabled:hover {
+  background-color: transparent;
+  color: var(--text-muted);
+}
+
+
+
+
+
+.menu-shortcut {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-left: 16px;
+}
+
+
+
+
+.menu-entry:hover .menu-shortcut {
+  color: #ddd;
+}
+
+
+
+
+
+.menu-divider {
+  height: 1px;
+  background-color: var(--border-color);
+  margin: 4px 0;
+}
+
+.menu-entry.has-submenu {
+  position: relative;
+}
+
+.menu-entry .menu-submenu-arrow {
+  margin-left: auto;
+  padding-left: 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.menu-entry:hover>.menu-submenu-arrow {
+  color: #fff;
+}
+
+.menu-subdropdown {
+  position: absolute;
+  top: -4px;
+  left: 100%;
+  min-width: 170px;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+  padding: 4px 0;
+  display: none;
+  z-index: 2600;
+  border-radius: 2px;
+}
+
+.menu-entry.has-submenu:hover>.menu-subdropdown {
+  display: block;
+}
+
+.menu-subdropdown.align-right {
+  left: auto;
+  right: 100%;
+}
+
+
+
+
+
+/* 2. Top Tool Options Bar */
+.tool-options-bar {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  background-color: var(--bg-panel-header);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 12px;
+  gap: 16px;
+  font-size: 12px;
+}
+
+
+
+
+
+.option-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+
+
+
+
+.option-label {
+  color: var(--text-muted);
+}
+
+
+
+
+
+.tool-options-bar input[type="range"] {
+  width: 90px;
+  height: 4px;
+  background: #444;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+
+
+
+
+
+.tool-options-bar input[type="number"],
+.tool-options-bar select,
+.tool-options-bar input[type="text"] {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 2px 6px;
+  border-radius: 2px;
+  font-size: 11px;
+  outline: none;
+}
+
+
+
+
+
+.tool-options-bar select:focus,
+.tool-options-bar input:focus {
+  border-color: var(--accent);
+}
+
+
+
+
+
+.btn-option {
+  background-color: #333;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 3px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+
+
+
+
+.btn-option:hover {
+  background-color: #444;
+  color: #fff;
+}
+
+
+
+
+
+.btn-option.primary {
+  background-color: var(--accent);
+  border-color: var(--accent-hover);
+  color: #fff;
+}
+
+
+
+
+.btn-option.primary:hover {
+  background-color: var(--accent-hover);
+}
+
+
+
+
+
+/* 3. Main Workspace Area */
+.main-workspace {
+  display: flex;
+  flex: 1;
+  height: calc(100vh - 32px - 34px - 26px);
+  position: relative;
+  overflow: hidden;
+}
+
+
+
+
+
+/* Left Toolbar (Photoshop CC 经典侧边工具栏) */
+.toolbar-left {
+  width: 38px;
+  background-color: #323232;
+  border-right: 1px solid #222222;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 0;
+  gap: 1px;
+  z-index: 10;
+  user-select: none;
+}
+
+.tool-btn {
+  width: 34px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+  cursor: pointer;
+  color: #d1d1d1;
+  background: transparent;
+  border: none;
+  border-left: 2.5px solid transparent;
+  position: relative;
+  transition: background-color 0.1s, color 0.1s;
+  padding: 0;
+}
+
+.tool-btn:hover {
+  background-color: #3e3e3e;
+  color: #ffffff;
+}
+
+.tool-btn.active {
+  background-color: #262626;
+  border-left: 2.5px solid #0078d4;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.tool-btn svg {
+  width: 19px;
+  height: 19px;
+  pointer-events: none;
+}
+
+.tool-expand-arrow {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 0 4.5px 4.5px;
+  border-color: transparent transparent #999999 transparent;
+  pointer-events: none;
+}
+
+.tool-btn:hover .tool-expand-arrow,
+.tool-btn.active .tool-expand-arrow {
+  border-color: transparent transparent #ffffff transparent;
+}
+
+/* Photoshop Toolbar Subtool Flyout */
+.ps-toolbar-tooltip {
+  position: fixed;
+  background-color: #e4e4e7;
+  color: #18181b;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38), 0 1px 3px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+  z-index: 100000;
+  white-space: nowrap;
+  user-select: none;
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.1s ease, transform 0.1s ease;
+}
+
+.ps-toolbar-tooltip.hidden {
+  opacity: 0;
+  transform: translateX(-4px);
+  pointer-events: none;
+}
+
+.ps-subtool-flyout {
+  position: fixed;
+  background-color: #262626;
+  border: 1px solid #444;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.75);
+  border-radius: 4px;
+  padding: 4px 0;
+  z-index: 10001;
+  min-width: 170px;
+  user-select: none;
+}
+
+.ps-subtool-flyout .subtool-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  font-size: 12px;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s;
+}
+
+.ps-subtool-flyout .subtool-item:hover {
+  background-color: #0284c7;
+  color: #ffffff;
+}
+
+.ps-subtool-flyout .subtool-item.active {
+  background-color: #1e3a5f;
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+.ps-subtool-flyout .subtool-item svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.ps-subtool-flyout .subtool-shortcut {
+  margin-left: auto;
+  font-size: 11px;
+  color: #94a3b8;
+  font-weight: normal;
+}
+
+/* Layer Row Drag & Drop Reordering Indicators */
+.ps-layer-row.dragging {
+  opacity: 0.35 !important;
+  background-color: #1a1a1a !important;
+}
+
+.ps-layer-row.drop-indicator-top {
+  border-top: 2px solid #38bdf8 !important;
+}
+
+.ps-layer-row.drop-indicator-bottom {
+  border-bottom: 2px solid #38bdf8 !important;
+}
+
+
+
+
+
+.toolbar-separator {
+  width: 26px;
+  height: 1px;
+  background-color: var(--border-color, #404040);
+  margin: 4px 0;
+}
+
+.ps-color-widget {
+  position: relative;
+  width: 32px;
+  height: 40px;
+  margin-top: 6px;
+  margin-bottom: 2px;
+}
+
+.ps-color-default {
+  position: absolute;
+  top: 0;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.ps-color-default .mini-black {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background: #000;
+  border: 1px solid #777;
+  z-index: 2;
+}
+
+.ps-color-default .mini-white {
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  border: 1px solid #777;
+  z-index: 1;
+}
+
+.ps-color-swap {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  background: transparent;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ps-color-swap:hover {
+  color: #fff;
+}
+
+.ps-swatches-box {
+  position: absolute;
+  bottom: 0;
+  left: 2px;
+  width: 28px;
+  height: 28px;
+}
+
+.ps-swatch {
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  border: 1px solid #111;
+  box-shadow: 0 0 0 1px #4a4a4a;
+  cursor: pointer;
+  border-radius: 1px;
+}
+
+.ps-swatch.fg {
+  top: 0;
+  left: 0;
+  z-index: 2;
+}
+
+.ps-swatch.bg {
+  bottom: 0;
+  right: 0;
+  z-index: 1;
+}
+
+
+
+
+
+/* Center Canvas Viewport */
+.canvas-viewport {
+  flex: 1;
+  position: relative;
+  background-color: var(--bg-app);
+  overflow: hidden;
+  cursor: default;
+}
+
+
+
+
+
+.canvas-viewport.panning {
+  cursor: grab !important;
+}
+
+
+
+
+.canvas-viewport.panning:active {
+  cursor: grabbing !important;
+}
+
+
+
+
+
+/* Checkerboard background for document (Photoshop CC Standard 8px white/light-gray #ffffff / #c8c8c8) */
+.document-container {
+  position: absolute;
+  transform-origin: 0 0;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+  background-image:
+    linear-gradient(45deg, #c8c8c8 25%, transparent 25%),
+    linear-gradient(-45deg, #c8c8c8 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #c8c8c8 75%),
+    linear-gradient(-45deg, transparent 75%, #c8c8c8 75%);
+  background-image: repeating-conic-gradient(#c8c8c8 0% 25%, #ffffff 0% 50%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+  background-color: #ffffff;
+}
+
+
+
+
+
+#display-canvas {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#selection-canvas {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+#overlay-canvas {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+
+
+
+
+/* ========================================================
+   Photopea & Photoshop CC Dual-Track Right Dock Styling
+   ======================================================== */
+.right-sidebar {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+  background-color: #333333;
+  border-left: 1px solid #222222;
+  z-index: 10;
+  user-select: none;
+  position: relative;
+  width: auto;
+}
+
+/* 1. Narrow Icon Rail (折叠抽屉条, 34px) */
+.ps-icon-rail {
+  width: 34px;
+  background-color: #2c2c2c;
+  border-right: 1px solid #222222;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 0;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.rail-btn {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  color: #999999;
+  cursor: pointer;
+  transition: all 0.1s;
+  padding: 0;
+}
+
+.rail-btn:hover {
+  background-color: #3d3d3d;
+  color: #ffffff;
+}
+
+.rail-btn.active {
+  background-color: #383838;
+  color: #38bdf8;
+  box-shadow: inset 0 0 0 1px #484848;
+}
+
+.rail-separator {
+  width: 22px;
+  height: 1px;
+  background-color: #383838;
+  margin: 3px 0;
+}
+
+/* 2. Flyout Drawer Container (抽屉内容区, 260px) */
+.ps-drawer-container {
+  width: 260px;
+  height: 100%;
+  background-color: #2e2e2e;
+  border-right: 1px solid #222222;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  z-index: 20;
+  box-shadow: 6px 0 20px rgba(0, 0, 0, 0.4);
+}
+
+.ps-drawer-header {
+  height: 32px;
+  background-color: #252525;
+  border-bottom: 1px solid #383838;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  font-weight: 600;
+  font-size: 12px;
+  color: #e2e8f0;
+}
+
+.ps-drawer-close {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.ps-drawer-close:hover {
+  color: #ffffff;
+}
+
+.ps-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ps-drawer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background-color: #262626;
+  border: 1px solid #383838;
+  border-radius: 4px;
+  padding: 10px;
+}
+
+.ps-drawer-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #38bdf8;
+  margin-bottom: 4px;
+  border-bottom: 1px solid #333333;
+  padding-bottom: 4px;
+}
+
+/* Drawer Top Header Tabs (e.g. 信息/属性, 字符/段落) */
+.ps-drawer-tabs {
+  display: flex;
+  height: 100%;
+  align-items: stretch;
+  margin-left: -12px;
+}
+
+.ps-drawer-tab {
+  border: none;
+  cursor: pointer;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 500;
+  border-right: 1px solid #383838;
+  background: #252525;
+  color: #888888;
+  transition: all 0.15s;
+}
+
+.ps-drawer-tab:hover {
+  color: #cccccc;
+  background: #2a2a2a;
+}
+
+.ps-drawer-tab.active {
+  background: #2e2e2e;
+  color: #ffffff;
+  border-bottom: 2px solid #18a0fb;
+  font-weight: 600;
+}
+
+/* Secondary Subtabs (e.g. 图层 / 蒙版 / 实时形状) */
+.ps-drawer-subtabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid #383838;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+.ps-drawer-subtab {
+  background: none;
+  border: none;
+  color: #888888;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.ps-drawer-subtab:hover {
+  color: #dddddd;
+  background: #333333;
+}
+
+.ps-drawer-subtab.active {
+  background: #383838;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Character & Paragraph icon buttons row */
+.ps-icon-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ps-icon-btn {
+  background: #262626;
+  border: 1px solid #383838;
+  border-radius: 3px;
+  color: #cccccc;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  min-width: 24px;
+  padding: 0 4px;
+  font-size: 12px;
+  transition: all 0.1s;
+}
+
+.ps-icon-btn:hover {
+  background: #333333;
+  color: #ffffff;
+}
+
+.ps-icon-btn.active {
+  background: #18a0fb;
+  color: #ffffff;
+  border-color: #18a0fb;
+}
+
+/* Properties & Adjustments rows */
+.ps-prop-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  gap: 8px;
+}
+
+.ps-prop-label {
+  color: #888888;
+  font-size: 11px;
+}
+
+.ps-prop-val {
+  color: #ffffff;
+  font-size: 11px;
+  font-family: monospace;
+}
+
+.ps-prop-input,
+.ps-prop-select {
+  background-color: #181818;
+  border: 1px solid #444444;
+  color: #ffffff;
+  padding: 3px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+.ps-prop-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.ps-prop-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #1c1c1c;
+  padding: 4px 8px;
+  border-radius: 3px;
+  border: 1px solid #333333;
+}
+
+.ps-adjust-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.ps-adjust-card {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #1f1f1f;
+  border: 1px solid #383838;
+  border-radius: 3px;
+  padding: 6px 8px;
+  color: #d1d5db;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.ps-adjust-card:hover {
+  background-color: #0284c7;
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.adj-icon {
+  font-size: 14px;
+}
+
+.adj-name {
+  font-size: 11px;
+}
+
+/* Photoshop CC / Photopea Adjustment Interactive Modal Dialog */
+.ps-adj-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.25);
+  pointer-events: auto;
+}
+
+.ps-adj-dialog {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  border-radius: 4px;
+  min-width: 380px;
+  max-width: 500px;
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 12px;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.ps-adj-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--bg-panel-header);
+  border-bottom: 1px solid var(--border-color);
+  cursor: move;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+}
+
+.ps-adj-title {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-bright);
+}
+
+.ps-adj-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.ps-adj-close:hover {
+  color: var(--text-bright);
+  background: var(--bg-hover);
+}
+
+.ps-adj-body {
+  display: flex;
+  gap: 16px;
+  padding: 14px 16px;
+}
+
+.ps-adj-controls {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 240px;
+}
+
+.ps-adj-actions {
+  width: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ps-adj-btn {
+  width: 100%;
+  height: 26px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  border-radius: 3px;
+  font-size: 12px;
+  cursor: pointer;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.1s;
+}
+
+.ps-adj-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-light);
+  color: var(--text-bright);
+}
+
+.ps-adj-btn:active {
+  background: var(--bg-selected);
+}
+
+.ps-adj-preview-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-main);
+  font-size: 12px;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+.ps-adj-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ps-adj-field-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ps-adj-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.ps-adj-num-input {
+  width: 52px;
+  height: 22px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  color: var(--text-bright);
+  font-size: 12px;
+  text-align: right;
+  padding: 0 4px;
+  outline: none;
+}
+
+.ps-adj-num-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.ps-adj-slider {
+  width: 100%;
+  height: 4px;
+  background: var(--border-color);
+  border-radius: 2px;
+  outline: none;
+  -webkit-appearance: none;
+  margin: 6px 0;
+}
+
+.ps-adj-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  border: 1px solid var(--border-light);
+  cursor: pointer;
+}
+
+.ps-adj-select {
+  height: 22px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  color: var(--text-bright);
+  font-size: 12px;
+  padding: 0 6px;
+  outline: none;
+}
+
+.ps-adj-swatch {
+  width: 32px;
+  height: 24px;
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.ps-adj-canvas {
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+}
+
+/* 3. Docked Panels Container (Photopea 经典双层停靠区, 宽度 260px) */
+.ps-docked-container {
+  width: 260px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #333333;
+  flex-shrink: 0;
+}
+
+.ps-panel-group.top-group {
+  height: 180px;
+  min-height: 120px;
+  max-height: 280px;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid #222222;
+}
+
+.ps-panel-group.bottom-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ps-group-header {
+  height: 28px;
+  background-color: #282828;
+  border-bottom: 1px solid #222222;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+
+.ps-group-tabs {
+  display: flex;
+  height: 100%;
+}
+
+.ps-group-tab {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  font-size: 11px;
+  color: #888888;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.1s;
+}
+
+.ps-group-tab:hover {
+  color: #cccccc;
+}
+
+.ps-group-tab.active {
+  color: #ffffff;
+  border-bottom-color: #18a0fb;
+  font-weight: 500;
+  background-color: #333333;
+}
+
+.ps-group-menu-btn {
+  color: #888888;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 2px;
+}
+
+.ps-group-menu-btn:hover {
+  color: #ffffff;
+  background-color: #3d3d3d;
+}
+
+.ps-group-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ps-history-list {
+  flex: 1;
+  overflow-y: auto;
+  background-color: #2f2f2f;
+  padding: 2px 0;
+}
+
+.ps-history-item {
+  display: flex;
+  align-items: center;
+  padding: 4px 10px;
+  gap: 8px;
+  font-size: 11px;
+  color: #cccccc;
+  cursor: pointer;
+  border-left: 2px solid transparent;
+}
+
+.ps-history-item:hover {
+  background-color: #3a3a3a;
+  color: #ffffff;
+}
+
+.ps-history-item.active {
+  background-color: #383838;
+  border-left-color: #18a0fb;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.ps-history-item.undone {
+  opacity: 0.45;
+}
+
+.ps-history-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: #888888;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ps-history-item.active .ps-history-icon {
+  color: #18a0fb;
+}
+
+.ps-swatches-grid {
+  flex: 1;
+  padding: 8px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+  align-content: start;
+  background-color: #2c2c2c;
+}
+
+.ps-swatch-cell {
+  aspect-ratio: 1;
+  border: 1px solid #1c1c1c;
+  border-radius: 1px;
+  cursor: pointer;
+  transition: transform 0.08s;
+}
+
+.ps-swatch-cell:hover {
+  transform: scale(1.15);
+  z-index: 2;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+  border-color: #ffffff;
+}
+
+/* Boolean Selection Mode Buttons (Photopea / PS CC Parity) */
+.ps-boolean-group {
+  display: flex;
+  gap: 1px;
+  background-color: #222222;
+  padding: 2px;
+  border-radius: 3px;
+  border: 1px solid #444444;
+}
+
+.btn-boolean {
+  width: 24px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 2px;
+  color: #999999;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.1s;
+}
+
+.btn-boolean:hover {
+  background-color: #383838;
+  color: #ffffff;
+}
+
+.btn-boolean.active {
+  background-color: #18a0fb;
+  color: #ffffff;
+}
+
+/* Layer Alignment & Distribution Group (Photopea / PS CC Move Options Bar Parity) */
+.ps-align-group {
+  display: flex;
+  gap: 1px;
+  background-color: var(--bg-input);
+  padding: 2px;
+  border-radius: 3px;
+  border: 1px solid var(--border-color);
+}
+
+.btn-align-icon {
+  width: 24px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 2px;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.1s ease;
+}
+
+.btn-align-icon:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-bright);
+}
+
+.btn-align-icon:active,
+.btn-align-icon.active {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Align to target toggle button */
+#btn-align-target-toggle {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+}
+
+#btn-align-target-toggle:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-bright);
+}
+
+#btn-align-target-toggle.active {
+  background-color: var(--bg-selected);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* More options dropdown */
+.ps-align-more-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  width: 190px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  z-index: 2000;
+  display: none;
+  flex-direction: column;
+  padding: 4px 0;
+  font-size: 11px;
+  color: var(--text-main);
+  user-select: none;
+}
+
+.ps-align-more-panel.visible {
+  display: flex;
+}
+
+.ps-align-more-item {
+  display: flex;
+  align-items: center;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+
+.ps-align-more-item:hover {
+  background: var(--bg-hover);
+  color: var(--accent);
+}
+
+.ps-align-more-divider {
+  height: 1px;
+  background: var(--border-color);
+  margin: 3px 0;
+}
+
+
+
+
+
+/* Layers Panel Specifics */
+.layers-header-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background-color: var(--bg-panel);
+  border-bottom: 1px solid var(--border-color);
+  gap: 8px;
+}
+
+
+
+
+
+.layers-header-controls select {
+  flex: 1;
+  background: var(--bg-input);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 2px;
+  padding: 2px 4px;
+  font-size: 11px;
+}
+
+
+
+
+
+.layer-opacity-control {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+
+
+
+
+.layer-opacity-control input[type="number"] {
+  width: 44px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 2px 4px;
+  border-radius: 2px;
+  font-size: 11px;
+}
+
+
+
+
+
+/* --- Photoshop CC Authentic Layers Panel (Image 3 Parity) --- */
+.ps-layers-tabs {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  background-color: #2b2b2b;
+  border-bottom: 1px solid #383838;
+  padding: 0 6px;
+}
+
+
+
+
+.ps-panel-tab {
+  padding: 4px 10px;
+  font-size: 11px;
+  color: #999;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.1s;
+}
+
+
+
+
+.ps-panel-tab:hover {
+  color: #ddd;
+}
+
+
+
+
+.ps-panel-tab.active {
+  color: #ffffff;
+  font-weight: 500;
+  border-bottom: 2px solid #38bdf8;
+}
+
+
+
+
+.ps-panel-menu-btn {
+  margin-left: auto;
+  color: #888;
+  cursor: pointer;
+  padding: 2px;
+}
+
+
+
+
+.ps-panel-menu-btn:hover {
+  color: #fff;
+}
+
+
+
+
+
+/* Filter Bar */
+.ps-layers-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  background-color: #242424;
+  border-bottom: 1px solid #333333;
+  padding: 0 8px;
+}
+
+
+
+
+.filter-type-dropdown {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 2px;
+}
+
+
+
+
+.filter-type-dropdown:hover {
+  background-color: #333;
+}
+
+
+
+
+.filter-icons-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+
+
+
+.filter-icon-btn {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+
+
+
+.filter-icon-btn:hover,
+.filter-icon-btn.active {
+  color: #fff;
+  background-color: #3a3a3a;
+}
+
+
+
+
+.filter-toggle-switch {
+  width: 24px;
+  height: 12px;
+  background-color: #444;
+  border-radius: 6px;
+  position: relative;
+  cursor: pointer;
+}
+
+
+
+
+.filter-toggle-switch .switch-knob {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 10px;
+  height: 10px;
+  background-color: #bbb;
+  border-radius: 50%;
+  transition: transform 0.15s;
+}
+
+
+
+
+.filter-toggle-switch.active {
+  background-color: #38bdf8;
+}
+
+
+
+
+.filter-toggle-switch.active .switch-knob {
+  transform: translateX(12px);
+  background-color: #fff;
+}
+
+
+
+
+
+/* Blend Mode & Opacity Row */
+.ps-layers-mode-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 8px;
+  background-color: #262626;
+  border-bottom: 1px solid #303030;
+}
+
+
+
+
+.ps-select-blend {
+  flex: 1;
+  height: 22px;
+  background-color: #1c1c1c;
+  color: #ddd;
+  border: 1px solid #3c3c3c;
+  border-radius: 2px;
+  font-size: 11px;
+  padding: 0 4px;
+  cursor: pointer;
+}
+
+
+
+
+.ps-input-field {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: #aaa;
+}
+
+
+
+
+.ps-input-field input[type="number"] {
+  width: 44px;
+  height: 22px;
+  background-color: #1c1c1c;
+  border: 1px solid #3c3c3c;
+  color: #fff;
+  font-size: 11px;
+  padding: 0 4px;
+  text-align: right;
+  border-radius: 2px;
+}
+
+
+
+
+.ps-field-label {
+  font-size: 11px;
+  color: #999;
+}
+
+
+
+
+.ps-field-unit {
+  font-size: 11px;
+  color: #888;
+}
+
+
+
+
+
+/* Lock & Fill Row */
+.ps-layers-lock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  background-color: #262626;
+  border-bottom: 1px solid #333333;
+}
+
+
+
+
+.ps-lock-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+
+
+
+.lock-btn {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #777;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+
+
+
+.lock-btn:hover {
+  color: #ddd;
+  background-color: #333;
+}
+
+
+
+
+.lock-btn.active {
+  color: #38bdf8;
+  background-color: #22384a;
+}
+
+
+
+
+
+/* PS CC Layer List */
+.ps-layer-list {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 160px;
+  background-color: #1e1e1e;
+  display: flex;
+  flex-direction: column;
+}
+
+
+
+
+/* Artboard Group Rows in Layers Panel (Photoshop CC / Sketch Parity) */
+.ps-artboard-row {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 8px;
+  gap: 6px;
+  background-color: var(--bg-panel-header);
+  border-bottom: 1px solid var(--border-color);
+  border-top: 1px solid var(--border-color);
+  font-size: 11px;
+  color: var(--text-main);
+  cursor: pointer;
+  user-select: none;
+  font-weight: 600;
+  transition: background-color 0.1s, color 0.1s;
+}
+
+.ps-artboard-row:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-bright);
+}
+
+.ps-artboard-row.active-artboard {
+  background-color: var(--bg-selected);
+  border-left: 3px solid var(--accent);
+  color: var(--accent);
+}
+
+.ps-artboard-row .ps-artboard-icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.ps-artboard-row .ps-artboard-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ps-artboard-row .ps-artboard-dim {
+  font-size: 10px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.ps-artboard-empty-row {
+  display: flex;
+  align-items: center;
+  height: 26px;
+  padding-left: 28px;
+  font-size: 11px;
+  font-style: italic;
+  color: var(--text-muted);
+  background-color: var(--bg-panel);
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+}
+
+.ps-artboard-empty-row:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-main);
+}
+
+.ps-layer-artboard-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  background: var(--bg-selected);
+  color: var(--accent);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  margin-left: 6px;
+  white-space: nowrap;
+  font-weight: normal;
+}
+
+.ps-layer-artboard-tag:hover {
+  border-color: var(--accent);
+}
+}
+
+.ps-layer-row {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 6px;
+  gap: 6px;
+  border-bottom: 1px solid #282828;
+  background-color: #242424;
+  cursor: pointer;
+  transition: background-color 0.1s;
+  user-select: none;
+}
+
+/* Clipping Mask Styling (Photoshop CC 真实对齐) */
+.ps-layer-row.clipped-layer {
+  padding-left: 20px;
+  background-color: #212121;
+}
+
+.ps-clipping-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-right: 2px;
+  flex-shrink: 0;
+}
+
+.ps-clipping-indicator svg {
+  display: block;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+/* Dual Thumbnails (Layer Content + Mask) */
+.ps-thumbs-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.ps-layer-row:hover {
+  background-color: #2d2d2d;
+}
+
+.ps-layer-row.selected {
+  background-color: #2f3446;
+  box-shadow: inset 0 0 0 1px #434c62;
+}
+
+.ps-layer-row.selected:hover {
+  background-color: #353b4f;
+}
+
+.ps-layer-row.active-layer .ps-layer-thumb-box {
+  outline: 1px dashed rgba(255, 255, 255, 0.7);
+  outline-offset: 1px;
+}
+
+.ps-layer-eye {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #bbb;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.ps-layer-eye:hover {
+  background-color: #383838;
+  color: #fff;
+}
+
+.ps-layer-thumb-box,
+.ps-mask-thumb-box {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #3a3a3a;
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(45deg, #c8c8c8 25%, transparent 25%),
+    linear-gradient(-45deg, #c8c8c8 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #c8c8c8 75%),
+    linear-gradient(-45deg, transparent 75%, #c8c8c8 75%);
+  background-image: repeating-conic-gradient(#c8c8c8 0% 25%, #ffffff 0% 50%);
+  background-size: 8px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-radius: 1px;
+  box-sizing: border-box;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+/* Active Edit Target Highlight (Photoshop 经典双线白色线框标示当前聚焦目标) */
+.ps-layer-thumb-box.active-target,
+.ps-mask-thumb-box.active-target {
+  border-color: #ffffff !important;
+  box-shadow: 0 0 0 1px #38bdf8;
+}
+
+.ps-mask-thumb-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ps-mask-link {
+  font-size: 11px;
+  color: #888;
+  width: 12px;
+  text-align: center;
+  user-select: none;
+  cursor: pointer;
+}
+
+.ps-mask-link:hover {
+  color: #fff;
+}
+
+.ps-mask-disabled-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ef4444;
+  font-weight: 900;
+  font-size: 20px;
+  text-shadow: 0 0 3px #000;
+  pointer-events: none;
+}
+
+/* Alt-Hover Photoshop Authentic Clipping Mask Cursor */
+.ps-layer-list.ps-alt-clipping-active .ps-layer-row:not(:last-child) {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><rect x="3" y="3" width="12" height="12" fill="none" stroke="%2338bdf8" stroke-width="2"/><rect x="8" y="8" width="12" height="12" fill="%23222" stroke="%23ffffff" stroke-width="2"/><path d="M14 11v6m0 0l-3-3m3 3l3-3" stroke="%2338bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>') 12 12, pointer !important;
+}
+
+.ps-layer-list.ps-alt-clipping-active .ps-layer-row:not(:last-child):hover {
+  border-bottom: 2px solid #38bdf8 !important;
+}
+
+/* Right-Click Photoshop Context Menu */
+.ps-context-menu {
+  position: fixed;
+  background-color: #2b2b2b;
+  border: 1px solid #444;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+  border-radius: 4px;
+  padding: 4px 0;
+  z-index: 10000;
+  min-width: 180px;
+}
+
+.ps-context-menu .menu-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px;
+  font-size: 12px;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: background-color 0.1s;
+}
+
+.ps-context-menu .menu-entry:hover {
+  background-color: #0284c7;
+  color: #ffffff;
+}
+
+.ps-context-menu .menu-entry.disabled {
+  color: #666;
+  pointer-events: none;
+}
+
+.ps-context-menu .menu-shortcut {
+  font-size: 10px;
+  color: #94a3b8;
+  margin-left: 12px;
+}
+
+.ps-context-menu .menu-divider {
+  height: 1px;
+  background-color: #3f3f46;
+  margin: 3px 0;
+}
+
+/* Photoshop CC Right-Click Tool Property HUD */
+.ps-tool-hud {
+  position: fixed;
+  background-color: #242426;
+  border: 1px solid #44444a;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  z-index: 10000;
+  width: 280px;
+  max-height: 520px;
+  overflow-y: auto;
+  user-select: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #e2e8f0;
+  animation: hudPopIn 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes hudPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.ps-hud-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background-color: #1a1a1c;
+  border-bottom: 1px solid #333338;
+  border-radius: 5px 5px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #38bdf8;
+}
+
+.ps-hud-body {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ps-hud-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ps-hud-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.ps-hud-val {
+  font-family: monospace;
+  font-weight: bold;
+  color: #38bdf8;
+}
+
+.ps-hud-slider {
+  width: 100%;
+  height: 5px;
+  background: #3f3f46;
+  border-radius: 3px;
+  outline: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  margin: 2px 0;
+}
+
+.ps-hud-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #0ea5e9;
+  cursor: pointer;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  transition: transform 0.1s, background-color 0.1s;
+}
+
+.ps-hud-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background: #38bdf8;
+}
+
+.ps-hud-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ps-hud-pill {
+  background: #2e2e33;
+  border: 1px solid #43434c;
+  border-radius: 3px;
+  padding: 3px 7px;
+  font-size: 11px;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.ps-hud-pill:hover {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #38bdf8;
+}
+
+.ps-hud-pill.active {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #38bdf8;
+  font-weight: 600;
+}
+
+.ps-hud-palette {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.ps-hud-color-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  cursor: pointer;
+  border: 1px solid #555;
+  transition: transform 0.1s, border-color 0.1s;
+}
+
+.ps-hud-color-dot:hover {
+  transform: scale(1.18);
+  border-color: #ffffff;
+}
+
+.ps-hud-actions {
+  border-top: 1px solid #333338;
+  padding: 4px 0 2px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ps-hud-action-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: background-color 0.1s, color 0.1s;
+}
+
+.ps-hud-action-item:hover {
+  background-color: #0284c7;
+  color: #ffffff;
+}
+
+.ps-hud-action-item.active {
+  color: #38bdf8;
+  font-weight: 600;
+  background-color: rgba(56, 189, 248, 0.12);
+}
+
+.ps-hud-action-item.disabled {
+  color: #666;
+  pointer-events: none;
+}
+
+.ps-hud-action-item .shortcut {
+  font-size: 10px;
+  color: #94a3b8;
+  margin-left: 10px;
+}
+
+
+
+
+.ps-layer-thumb-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+
+
+
+.ps-thumb-badge {
+  position: absolute;
+  bottom: 0px;
+  right: 0px;
+  background-color: rgba(20, 20, 20, 0.9);
+  border: 1px solid #444;
+  border-bottom: none;
+  border-right: none;
+  border-top-left-radius: 2px;
+  padding: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #38bdf8;
+  line-height: 1;
+}
+
+.ps-badge-shape svg {
+  display: block;
+}
+
+
+
+
+.ps-layer-label-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  padding-left: 2px;
+}
+
+
+
+
+.ps-layer-title {
+  font-size: 12px;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: default;
+}
+
+.ps-layer-row.selected .ps-layer-title {
+  color: var(--text-bright);
+  font-weight: 500;
+}
+
+
+
+
+.ps-layer-lock-badge {
+  font-size: 11px;
+  color: #888;
+  margin-left: 4px;
+}
+
+
+
+
+
+/* Photoshop CC 7-Icon Footer */
+.ps-layers-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 30px;
+  background-color: #262626;
+  border-top: 1px solid #333333;
+  padding: 0 4px;
+}
+
+
+
+
+.ps-footer-btn {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.1s;
+}
+
+.ps-footer-btn * {
+  pointer-events: none;
+}
+
+.ps-footer-btn:hover {
+  background-color: #383838;
+  color: #ffffff;
+}
+
+/* Layer Trash / Delete Button Drag & Drop Feedback (Photoshop CC Parity) */
+#btn-layer-del {
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#btn-layer-del.del-btn-drag-over {
+  background-color: #dc2626 !important;
+  color: #ffffff !important;
+  transform: scale(1.18);
+  box-shadow: 0 0 10px rgba(220, 38, 38, 0.75);
+  border-radius: 3px;
+}
+
+#btn-layer-del.del-btn-drag-over svg {
+  transform: rotate(-12deg);
+  transition: transform 0.15s ease;
+}
+
+
+
+
+
+/* History List Panel */
+.history-list {
+  max-height: 140px;
+  overflow-y: auto;
+  background-color: #202020;
+  display: flex;
+  flex-direction: column;
+}
+
+
+
+
+
+.history-item {
+  display: flex;
+  align-items: center;
+  padding: 4px 10px;
+  gap: 8px;
+  font-size: 11px;
+  border-bottom: 1px solid #282828;
+  cursor: pointer;
+  color: #999;
+}
+
+
+
+
+
+.history-item:hover {
+  background-color: #2a2a2a;
+}
+
+
+
+
+
+.history-item.active {
+  background-color: #2a3848;
+  color: #fff;
+  font-weight: 500;
+}
+
+
+
+
+
+.history-item.disabled {
+  opacity: 0.4;
+}
+
+
+
+
+
+/* Quick Tools Tab (Requirement B) */
+.quick-tools-container {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+
+
+
+
+.quick-section-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #38bdf8;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+
+
+
+
+.quick-btn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+
+
+
+
+.quick-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 6px;
+  background-color: #313131;
+  border: 1px solid #3d3d3d;
+  color: var(--text-main);
+  border-radius: 4px;
+  cursor: pointer;
+  gap: 4px;
+  font-size: 11px;
+  transition: all 0.15s;
+}
+
+
+
+
+
+.quick-btn:hover {
+  background-color: #404040;
+  border-color: var(--accent);
+  color: #fff;
+}
+
+
+
+
+
+.quick-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+
+
+
+
+/* 4. Bottom Status Bar */
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 26px;
+  background-color: var(--bg-menu);
+  border-top: 1px solid var(--border-color);
+  padding: 0 12px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+
+
+
+
+.status-left,
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+
+
+
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+
+
+
+
+.status-zoom-btn {
+  background: transparent;
+  border: 1px solid #444;
+  color: #bbb;
+  padding: 1px 6px;
+  border-radius: 2px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+
+
+
+.status-zoom-btn:hover {
+  background: #333;
+  color: #fff;
+}
+
+
+
+
+
+/* Modal Dialogs */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  backdrop-filter: blur(2px);
+}
+
+
+
+
+
+.modal-card {
+  width: 440px;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+
+
+
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background-color: var(--bg-panel-header);
+  border-bottom: 1px solid var(--border-color);
+  font-weight: 600;
+  font-size: 13px;
+  color: #fff;
+}
+
+
+
+
+
+.modal-close-btn {
+  background: transparent;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+
+
+
+.modal-close-btn:hover {
+  color: #fff;
+}
+
+
+
+
+
+.modal-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+
+
+
+
+.form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+
+
+
+
+.form-label {
+  font-size: 12px;
+  color: var(--text-main);
+  min-width: 80px;
+}
+
+
+
+
+
+.form-input {
+  flex: 1;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  color: #fff;
+  padding: 5px 8px;
+  border-radius: 3px;
+  font-size: 12px;
+}
+
+
+
+
+
+.form-input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+
+
+
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 14px;
+  background-color: var(--bg-panel-header);
+  border-top: 1px solid var(--border-color);
+}
+
+
+
+
+
+.modal-btn {
+  padding: 6px 14px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 12px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  transition: all 0.15s ease;
+}
+
+.modal-btn:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-bright);
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.filter-card-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 10px 12px;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.filter-card-btn:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--accent);
+}
+
+.filter-card-btn .filter-name {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-bright);
+}
+
+.filter-card-btn .filter-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+
+
+
+
+.modal-btn.primary {
+  background-color: var(--accent);
+  border-color: var(--accent-hover);
+  color: #fff;
+}
+
+
+
+
+.modal-btn.primary:hover {
+  background-color: var(--accent-hover);
+}
+
+
+
+
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+
+
+
+::-webkit-scrollbar-track {
+  background: #1e1e1e;
+}
+
+
+
+
+::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 3px;
+}
+
+
+
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+
+
+
+
+
+/* 5. Document Tabs Bar (多文档选项卡) */
+.doc-tabs-bar {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  background-color: #202020;
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 4px;
+  overflow-x: auto;
+  gap: 2px;
+  z-index: 15;
+}
+
+
+
+
+
+.doc-tab {
+  display: flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  background-color: #282828;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
+  cursor: pointer;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-bottom: none;
+  max-width: 200px;
+  transition: all 0.1s;
+}
+
+
+
+
+
+.doc-tab:hover {
+  background-color: #303030;
+  color: var(--text-main);
+}
+
+
+
+
+
+.doc-tab.active {
+  background-color: var(--bg-app);
+  color: #fff;
+  border-color: var(--border-color);
+  border-top: 2px solid var(--accent);
+  font-weight: 500;
+}
+
+
+
+
+
+.doc-tab-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+
+
+
+.doc-tab-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  font-size: 10px;
+  cursor: pointer;
+  color: #888;
+}
+
+
+
+
+
+.doc-tab-close:hover {
+  background-color: #ef4444;
+  color: #fff;
+}
+
+
+
+
+
+.btn-new-tab {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #888;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-left: 4px;
+}
+
+
+
+
+
+.btn-new-tab:hover {
+  background-color: #333;
+  color: #fff;
+}
+
+
+
+
+
+/* 6. Floating & Detachable Panels (可单独拉出/关闭的浮动面板) */
+.floating-panel {
+  position: absolute;
+  background-color: var(--bg-panel);
+  border: 1px solid #444;
+  border-radius: 4px;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  overflow: hidden;
+  min-width: 280px;
+}
+
+
+
+
+
+.floating-panel.hidden {
+  display: none !important;
+}
+
+
+
+
+
+.floating-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  background-color: #2d2d2d;
+  padding: 0 8px;
+  cursor: move;
+  border-bottom: 1px solid var(--border-color);
+  user-select: none;
+}
+
+
+
+
+
+.floating-panel-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #e0e0e0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+
+
+
+
+.floating-panel-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+
+
+
+
+.panel-action-btn {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #aaa;
+  cursor: pointer;
+  border-radius: 2px;
+  font-size: 11px;
+}
+
+
+
+
+
+.panel-action-btn:hover {
+  background-color: #444;
+  color: #fff;
+}
+
+
+
+
+
+.panel-action-btn.close:hover {
+  background-color: #dc2626;
+  color: #fff;
+}
+
+
+
+
+
+.floating-panel-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  max-height: 520px;
+  background-color: var(--bg-panel);
+}
+
+
+
+
+
+/* 7. Cascading Multi-Document Windows (多文件叠加排布) */
+.cascade-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+}
+
+
+
+
+
+.cascade-window {
+  position: absolute;
+  pointer-events: auto;
+  background-color: #1e1e1e;
+  border: 1px solid #444;
+  border-radius: 4px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: box-shadow 0.15s;
+}
+
+
+
+
+
+.cascade-window.active {
+  border-color: #38bdf8;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.95), 0 0 0 1px #38bdf8;
+}
+
+
+
+
+
+.cascade-window-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 26px;
+  background-color: #2b2b2b;
+  padding: 0 8px;
+  cursor: move;
+  border-bottom: 1px solid #383838;
+}
+
+
+
+
+
+.cascade-window.active .cascade-window-header {
+  background-color: #203a55;
+  color: #fff;
+}
+
+
+
+
+
+.cascade-window-title {
+  font-size: 11px;
+  font-weight: 500;
+  color: #ddd;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+
+
+
+.cascade-window-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+
+
+
+
+.cascade-window-body {
+  flex: 1;
+  position: relative;
+  background-color: #181818;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+/* ============================================================ */
+/* Photoshop CC Accurate New Document Dialog (新建文档模态窗口) */
+/* ============================================================ */
+.ps-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100000;
+  backdrop-filter: blur(2px);
+}
+
+.ps-newdoc-dialog {
+  width: 920px;
+  height: 640px;
+  max-width: 96vw;
+  max-height: 94vh;
+  background-color: #262626;
+  border: 1px solid #444444;
+  border-radius: 6px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: psModalFadeIn 0.15s ease-out;
+}
+
+@keyframes psModalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ps-newdoc-header {
+  height: 42px;
+  background-color: #1e1e1e;
+  border-bottom: 1px solid #363636;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+}
+
+.ps-newdoc-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #38bdf8;
+  letter-spacing: 0.5px;
+}
+
+.ps-newdoc-close-btn {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  color: #888;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+  transition: color 0.1s;
+}
+
+.ps-newdoc-close-btn:hover {
+  color: #fff;
+}
+
+.ps-newdoc-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Left: Preset Categories & Grid */
+.ps-newdoc-gallery {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #212121;
+  border-right: 1px solid #333333;
+  overflow: hidden;
+}
+
+.ps-newdoc-nav {
+  display: flex;
+  gap: 2px;
+  padding: 6px 12px;
+  background-color: #282828;
+  border-bottom: 1px solid #333333;
+  overflow-x: auto;
+}
+
+.ps-nav-tab {
+  padding: 6px 14px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #999;
+  cursor: pointer;
+  font-size: 12px;
+  white-space: nowrap;
+  transition: all 0.1s;
+}
+
+.ps-nav-tab:hover {
+  color: #ddd;
+}
+
+.ps-nav-tab.active {
+  color: #ffffff;
+  font-weight: 600;
+  border-bottom-color: #38bdf8;
+}
+
+.ps-newdoc-grid {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  align-content: start;
+}
+
+.ps-preset-card {
+  background-color: #2b2b2b;
+  border: 1px solid #3c3c3c;
+  border-radius: 4px;
+  padding: 12px 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all 0.12s;
+}
+
+.ps-preset-card:hover {
+  background-color: #333333;
+  border-color: #38bdf8;
+  transform: translateY(-1px);
+}
+
+.ps-preset-card.active {
+  background-color: #233649;
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 1px #38bdf8;
+}
+
+.ps-card-aspect-box {
+  width: 54px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.ps-card-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #e5e5e5;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.ps-card-subtitle {
+  font-size: 10px;
+  color: #888888;
+  line-height: 1.2;
+}
+
+/* Right: Preset Details Panel */
+.ps-newdoc-details {
+  width: 320px;
+  background-color: #272727;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.ps-details-header {
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border-bottom: 1px solid #383838;
+  padding-bottom: 8px;
+}
+
+.ps-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ps-field-row {
+  display: flex;
+  gap: 8px;
+}
+
+.ps-field-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ps-label {
+  font-size: 11px;
+  color: #aaaaaa;
+}
+
+.ps-input,
+.ps-select {
+  height: 28px;
+  background-color: #1c1c1c;
+  border: 1px solid #3d3d3d;
+  border-radius: 3px;
+  color: #ffffff;
+  padding: 0 8px;
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.1s;
+}
+
+.ps-input:focus,
+.ps-select:focus {
+  border-color: #38bdf8;
+}
+
+.ps-orientation-group {
+  display: flex;
+  gap: 8px;
+}
+
+.ps-orient-btn {
+  flex: 1;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: #1f1f1f;
+  border: 1px solid #3d3d3d;
+  border-radius: 3px;
+  color: #888888;
+  cursor: pointer;
+  font-size: 11px;
+  transition: all 0.1s;
+}
+
+.ps-orient-btn:hover {
+  background-color: #2c2c2c;
+  color: #ddd;
+}
+
+.ps-orient-btn.active {
+  background-color: #223c58;
+  border-color: #38bdf8;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.ps-bg-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ps-bg-preview-swatch {
+  width: 24px;
+  height: 24px;
+  border: 1px solid #444;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.ps-pixel-summary {
+  padding: 8px 10px;
+  background-color: #1e1e1e;
+  border: 1px solid #333333;
+  border-radius: 3px;
+  font-size: 11px;
+  color: #999999;
+  margin-top: auto;
+}
+
+.ps-pixel-summary strong {
+  color: #38bdf8;
+}
+
+.ps-details-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid #383838;
+}
+
+.ps-dialog-btn {
+  padding: 6px 18px;
+  border-radius: 3px;
+  font-size: 12px;
+  cursor: pointer;
+  border: 1px solid #484848;
+  background-color: #383838;
+  color: #dddddd;
+  transition: all 0.1s;
+}
+
+.ps-dialog-btn:hover {
+  background-color: #484848;
+  color: #ffffff;
+}
+
+.ps-dialog-btn.primary {
+  background-color: #2680eb;
+  border-color: #3b8eed;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ps-dialog-btn.primary:hover {
+  background-color: #3d94ff;
+}
+
+
+
+/* ============================================================ */
+/* Photoshop CC Accurate New Document Dialog (新建文档模态窗口) */
+/* ============================================================ */
+.ps-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100000;
+  backdrop-filter: blur(2px);
+}
+
+.ps-newdoc-dialog {
+  width: 920px;
+  height: 640px;
+  max-width: 96vw;
+  max-height: 94vh;
+  background-color: #262626;
+  border: 1px solid #444444;
+  border-radius: 6px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: psModalFadeIn 0.15s ease-out;
+}
+
+@keyframes psModalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ps-newdoc-header {
+  height: 42px;
+  background-color: #1e1e1e;
+  border-bottom: 1px solid #363636;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+}
+
+.ps-newdoc-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #38bdf8;
+  letter-spacing: 0.5px;
+}
+
+.ps-newdoc-close-btn {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  color: #888;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+  transition: color 0.1s;
+}
+
+.ps-newdoc-close-btn:hover {
+  color: #fff;
+}
+
+.ps-newdoc-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Left: Preset Categories & Grid */
+.ps-newdoc-gallery {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #212121;
+  border-right: 1px solid #333333;
+  overflow: hidden;
+}
+
+.ps-newdoc-nav {
+  display: flex;
+  gap: 2px;
+  padding: 6px 12px;
+  background-color: #282828;
+  border-bottom: 1px solid #333333;
+  overflow-x: auto;
+}
+
+.ps-nav-tab {
+  padding: 6px 14px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #999;
+  cursor: pointer;
+  font-size: 12px;
+  white-space: nowrap;
+  transition: all 0.1s;
+}
+
+.ps-nav-tab:hover {
+  color: #ddd;
+}
+
+.ps-nav-tab.active {
+  color: #ffffff;
+  font-weight: 600;
+  border-bottom-color: #38bdf8;
+}
+
+.ps-newdoc-grid {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  align-content: start;
+}
+
+.ps-preset-card {
+  background-color: #2b2b2b;
+  border: 1px solid #3c3c3c;
+  border-radius: 4px;
+  padding: 12px 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all 0.12s;
+}
+
+.ps-preset-card:hover {
+  background-color: #333333;
+  border-color: #38bdf8;
+  transform: translateY(-1px);
+}
+
+.ps-preset-card.active {
+  background-color: #233649;
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 1px #38bdf8;
+}
+
+.ps-card-aspect-box {
+  width: 54px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.ps-card-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #e5e5e5;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.ps-card-subtitle {
+  font-size: 10px;
+  color: #888888;
+  line-height: 1.2;
+}
+
+/* Right: Preset Details Panel */
+.ps-newdoc-details {
+  width: 320px;
+  background-color: #272727;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.ps-details-header {
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border-bottom: 1px solid #383838;
+  padding-bottom: 8px;
+}
+
+.ps-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ps-field-row {
+  display: flex;
+  gap: 8px;
+}
+
+.ps-field-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ps-label {
+  font-size: 11px;
+  color: #aaaaaa;
+}
+
+.ps-input,
+.ps-select {
+  height: 28px;
+  background-color: #1c1c1c;
+  border: 1px solid #3d3d3d;
+  border-radius: 3px;
+  color: #ffffff;
+  padding: 0 8px;
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.1s;
+}
+
+.ps-input:focus,
+.ps-select:focus {
+  border-color: #38bdf8;
+}
+
+.ps-orientation-group {
+  display: flex;
+  gap: 8px;
+}
+
+.ps-orient-btn {
+  flex: 1;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: #1f1f1f;
+  border: 1px solid #3d3d3d;
+  border-radius: 3px;
+  color: #888888;
+  cursor: pointer;
+  font-size: 11px;
+  transition: all 0.1s;
+}
+
+.ps-orient-btn:hover {
+  background-color: #2c2c2c;
+  color: #ddd;
+}
+
+.ps-orient-btn.active {
+  background-color: #223c58;
+  border-color: #38bdf8;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.ps-bg-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ps-bg-preview-swatch {
+  width: 24px;
+  height: 24px;
+  border: 1px solid #444;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.ps-pixel-summary {
+  padding: 8px 10px;
+  background-color: #1e1e1e;
+  border: 1px solid #333333;
+  border-radius: 3px;
+  font-size: 11px;
+  color: #999999;
+  margin-top: auto;
+}
+
+.ps-pixel-summary strong {
+  color: #38bdf8;
+}
+
+.ps-details-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid #383838;
+}
+
+.ps-dialog-btn {
+  padding: 6px 18px;
+  border-radius: 3px;
+  font-size: 12px;
+  cursor: pointer;
+  border: 1px solid #484848;
+  background-color: #383838;
+  color: #dddddd;
+  transition: all 0.1s;
+}
+
+.ps-dialog-btn:hover {
+  background-color: #484848;
+  color: #ffffff;
+}
+
+.ps-dialog-btn.primary {
+  background-color: #2680eb;
+  border-color: #3b8eed;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ps-dialog-btn.primary:hover {
+  background-color: #3d94ff;
+}
+
+
+/* Photoshop Style Floating Toast Notification */
+.ps-toast {
+  position: fixed;
+  top: 48px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  background-color: #242424;
+  color: #eeeeee;
+  border: 1px solid #444444;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+  z-index: 999999;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ps-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.ps-toast.warning {
+  border-color: #eab308;
+  background-color: #282319;
+  color: #fef08a;
+}
+
+.ps-toast.error {
+  border-color: #ef4444;
+  background-color: #2e1a1a;
+  color: #fca5a5;
+}
+
+.ps-toast-icon {
+  font-size: 14px;
+}
+
+.ps-toast-text {
+  font-weight: 500;
+}
+
+/* Empty Workspace Placeholder (Photoshop CC Parity) */
+.empty-workspace-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  background-color: var(--bg-app, #18181b);
+  pointer-events: auto;
+}
+
+.empty-ws-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 40px;
+  max-width: 480px;
+}
+
+.empty-ws-icon {
+  margin-bottom: 16px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-ws-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #f1f5f9;
+  margin-bottom: 8px;
+}
+
+.empty-ws-desc {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-bottom: 24px;
+}
+
+.empty-ws-actions {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.empty-ws-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.empty-ws-btn.primary {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.empty-ws-btn.primary:hover {
+  background: #1d4ed8;
+}
+
+.empty-ws-btn.secondary {
+  background: #27272a;
+  color: #e2e8f0;
+  border-color: #3f3f46;
+}
+
+.empty-ws-btn.secondary:hover {
+  background: #3f3f46;
+}
+
+.empty-ws-dropzone {
+  font-size: 11px;
+  color: #64748b;
+  border: 1px dashed #3f3f46;
+  border-radius: 6px;
+  padding: 8px 16px;
+}
+
+/* --- Shape Layer Tool Options & Style Modal (Photoshop CC Parity) --- */
+.shape-color-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 2px 7px;
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--text-main);
+  user-select: none;
+  height: 24px;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.shape-color-btn:hover {
+  border-color: var(--accent);
+  background: var(--bg-hover);
+}
+
+.ps-swatch-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ps-swatch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  padding: 2px 5px;
+  cursor: pointer;
+  height: 22px;
+  box-sizing: border-box;
+}
+
+.ps-swatch-btn:hover {
+  border-color: var(--accent);
+  background: var(--bg-hover);
+}
+
+.ps-select-compact {
+  height: 22px;
+  background: var(--bg-input);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  padding: 0 4px;
+  font-size: 11px;
+  outline: none;
+  cursor: pointer;
+}
+
+.ps-select-compact:focus {
+  border-color: var(--accent);
+}
+
+.btn-aspect-lock {
+  height: 22px;
+  width: 22px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.btn-aspect-lock:hover {
+  background: var(--bg-hover);
+  color: var(--text-bright);
+}
+
+.btn-aspect-lock.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.shape-swatch-box {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  border: 1px solid rgba(128, 128, 128, 0.45);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+.shape-swatch-none {
+  background-color: #ffffff !important;
+  background-image: linear-gradient(to top right, transparent calc(50% - 1.5px), #ef4444 calc(50% - 1.5px), #ef4444 calc(50% + 1.5px), transparent calc(50% + 1.5px)) !important;
+  position: relative;
+}
+
+/* Shape Fill & Stroke Swatch Popover (Photoshop CC Parity) */
+.ps-shape-swatch-popover {
+  position: fixed;
+  z-index: 100000;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  padding: 10px;
+  width: 224px;
+  font-size: 12px;
+  color: var(--text-main);
+  box-sizing: border-box;
+}
+
+.ps-shape-palette-swatch {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border-color);
+  border-radius: 2px;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: transform 0.1s, border-color 0.1s;
+}
+
+.ps-shape-palette-swatch:hover {
+  transform: scale(1.18);
+  border-color: var(--accent);
+  z-index: 2;
+}
+
+/* Modal Shape Style */
+.ps-modal-shape {
+  max-width: 480px;
+  width: 95%;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+  color: var(--text-main);
+  font-size: 13px;
+  overflow: hidden;
+}
+
+.shape-modal-section {
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.shape-modal-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #38bdf8;
+  font-size: 12px;
+}
+
+.shape-modal-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.shape-modal-row:last-child {
+  margin-bottom: 0;
+}
+
+.shape-quick-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.shape-palette-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: transform 0.1s ease, border-color 0.1s ease;
+}
+
+.shape-palette-swatch:hover {
+  transform: scale(1.2);
+  border-color: #ffffff;
+  z-index: 2;
+}
+
+/* ========================================================
+   Adobe Photoshop CC 规范: 专业拾色器 (Color Picker Modal)
+   ======================================================== */
+.ps-color-picker-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.ps-picker-window {
+  background: #2e2e2e;
+  color: #e4e4e7;
+  border: 1px solid #4a4a4a;
+  border-radius: 6px;
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.9);
+  width: 512px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  overflow: hidden;
+}
+
+.ps-picker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #252525;
+  border-bottom: 1px solid #3d3d3d;
+  font-weight: 600;
+  cursor: default;
+}
+
+.ps-picker-close-btn {
+  background: none;
+  border: none;
+  color: #a1a1aa;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  line-height: 1;
+}
+
+.ps-picker-close-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.ps-picker-body {
+  display: flex;
+  padding: 14px 16px;
+  gap: 16px;
+  background: #2e2e2e;
+}
+
+.ps-picker-visual-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ps-picker-canvases-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.ps-sat-bright-wrapper {
+  position: relative;
+  width: 256px;
+  height: 256px;
+  cursor: crosshair;
+  border: 1px solid #18181b;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.ps-picker-cursor {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 2px 1px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.ps-hue-wrapper {
+  position: relative;
+  width: 26px;
+  height: 256px;
+  cursor: pointer;
+  border: 1px solid #18181b;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.ps-hue-pointer {
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  height: 0;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transform: translateY(-50%);
+}
+
+.ps-hue-arrow-left {
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 6px solid #ffffff;
+  filter: drop-shadow(0 0 1px #000);
+}
+
+.ps-hue-arrow-right {
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-right: 6px solid #ffffff;
+  filter: drop-shadow(0 0 1px #000);
+}
+
+.ps-picker-checkboxes {
+  display: flex;
+  gap: 14px;
+  font-size: 11px;
+  color: #a1a1aa;
+  margin-top: 4px;
+}
+
+.ps-picker-checkbox-lbl {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.ps-picker-controls-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ps-picker-top-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.ps-picker-preview-box {
+  width: 82px;
+  height: 68px;
+  border: 1px solid #111;
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.5);
+}
+
+.ps-picker-preview-new {
+  flex: 1;
+}
+
+.ps-picker-preview-orig {
+  flex: 1;
+  border-top: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+.ps-picker-btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100px;
+}
+
+.ps-picker-btn {
+  padding: 4px 10px;
+  font-size: 11px;
+  background: #3f3f46;
+  color: #f4f4f5;
+  border: 1px solid #52525b;
+  border-radius: 3px;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.ps-picker-btn:hover {
+  background: #52525b;
+  border-color: #71717a;
+}
+
+.ps-picker-btn.primary {
+  background: #2563eb;
+  border-color: #3b82f6;
+  font-weight: 600;
+}
+
+.ps-picker-btn.primary:hover {
+  background: #1d4ed8;
+}
+
+.ps-picker-inputs-grid {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.ps-picker-input-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 94px;
+}
+
+.ps-picker-field {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.ps-field-tag {
+  width: 16px;
+  font-weight: 500;
+  color: #d4d4d8;
+  text-align: right;
+}
+
+.ps-field-unit {
+  font-size: 11px;
+  color: #71717a;
+}
+
+.ps-picker-field input {
+  width: 46px;
+  height: 20px;
+  background: #1c1c1e;
+  color: #ffffff;
+  border: 1px solid #48484a;
+  border-radius: 2px;
+  padding: 0 4px;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+.ps-picker-field input:focus {
+  outline: none;
+  border-color: #38bdf8;
+  background: #18181b;
+}
+
+.ps-picker-field-divider {
+  height: 6px;
+}
+
+.ps-picker-swatches-row {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.ps-picker-swatch {
+  width: 17px;
+  height: 17px;
+  border: 1px solid #27272a;
+  border-radius: 2px;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: transform 0.1s;
+}
+
+.ps-picker-swatch:hover {
+  transform: scale(1.15);
+  border-color: #ffffff;
+  z-index: 2;
+}
+
+/* ========================================================
+   Adobe Photoshop CC: 实时文字交互编辑器 (Canvas Text Editor)
+   ======================================================== */
+.ps-canvas-text-editor-container {
+  position: absolute;
+  z-index: 500;
+  outline: 1.5px dashed #38bdf8;
+  outline-offset: 2px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  background: rgba(24, 24, 27, 0.85);
+  border-radius: 4px;
+  backdrop-filter: blur(4px);
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 120px;
+}
+
+.ps-canvas-text-editor-textarea {
+  background: transparent;
+  color: #ffffff;
+  border: none;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  font-family: inherit;
+  font-size: 18px;
+  line-height: 1.3;
+  padding: 0;
+  margin: 0;
+  white-space: pre;
+}
+
+.ps-canvas-text-editor-textarea.vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.ps-canvas-text-hud {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #18181b;
+  border-radius: 3px;
+  padding: 3px 6px;
+  font-size: 11px;
+}
+
+.ps-canvas-text-hud button {
+  background: #27272a;
+  color: #f4f4f5;
+  border: 1px solid #3f3f46;
+  border-radius: 3px;
+  padding: 2px 6px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.ps-canvas-text-hud button:hover {
+  background: #3f3f46;
+}
+
+.ps-canvas-text-hud button.primary {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+/* Photopea / Photoshop Brush Preset Picker and Options Bar */
+.tool-options-bar {
+  overflow: visible;
+  position: relative;
+  z-index: 100;
+}
+
+.btn-brush-picker-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #333338;
+  border: 1px solid #48484f;
+  border-radius: 3px;
+  padding: 2px 7px;
+  cursor: pointer;
+  color: #f4f4f5;
+  font-size: 11px;
+  user-select: none;
+  height: 24px;
+  transition: background 0.1s ease, border-color 0.1s ease;
+}
+
+.btn-brush-picker-trigger:hover {
+  background: #3f3f46;
+  border-color: #52525b;
+}
+
+.brush-trigger-canvas-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+}
+
+.brush-trigger-size-text {
+  font-size: 11px;
+  font-weight: 500;
+  min-width: 16px;
+  color: #eeeeee;
+}
+
+.brush-trigger-caret {
+  font-size: 8px;
+  color: #a1a1aa;
+}
+
+/* Floating Brush Preset Panel */
+.ps-brush-picker-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 330px;
+  background: #252526;
+  border: 1px solid #3c3c3c;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+  z-index: 2500;
+  display: none;
+  flex-direction: column;
+  padding: 10px;
+  color: #cccccc;
+  font-size: 11px;
+  user-select: none;
+}
+
+.ps-brush-picker-panel.visible {
+  display: flex;
+}
+
+.ps-brush-panel-top {
+  display: flex;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #333333;
+}
+
+.ps-brush-widget-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #1e1e1e;
+  border: 1px solid #333333;
+  border-radius: 4px;
+  padding: 6px;
+  width: 90px;
+  height: 98px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+#brush-angle-roundness-canvas {
+  cursor: grab;
+}
+
+#brush-angle-roundness-canvas:active {
+  cursor: grabbing;
+}
+
+.ps-brush-widget-readout {
+  font-size: 10px;
+  color: #888888;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 2px;
+}
+
+.ps-brush-sliders-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  justify-content: center;
+  min-width: 0;
+}
+
+.ps-brush-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ps-brush-label {
+  width: 32px;
+  font-size: 11px;
+  color: #bbbbbb;
+  flex-shrink: 0;
+}
+
+.ps-brush-row input[type="range"] {
+  flex: 1;
+  min-width: 50px;
+  accent-color: #3b82f6;
+  height: 4px;
+  cursor: pointer;
+}
+
+.ps-brush-val-box {
+  width: 48px;
+  background: #181818;
+  border: 1px solid #3c3c3c;
+  border-radius: 2px;
+  color: #eeeeee;
+  font-size: 11px;
+  text-align: right;
+  padding: 2px 4px;
+}
+
+.ps-brush-toggles-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.ps-brush-toggle-btn {
+  flex: 1;
+  background: #2a2a2a;
+  border: 1px solid #3a3a3a;
+  color: #aaaaaa;
+  padding: 3px 4px;
+  border-radius: 3px;
+  font-size: 10px;
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+  transition: all 0.1s ease;
+}
+
+.ps-brush-toggle-btn:hover {
+  background: #333333;
+  color: #ffffff;
+}
+
+.ps-brush-toggle-btn.active {
+  background: #1f3d68;
+  border-color: #3b82f6;
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+/* Preset folder and items */
+.ps-brush-folder-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 4px 4px 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #cccccc;
+  cursor: pointer;
+  border-bottom: 1px solid #2d2d2d;
+}
+
+.ps-brush-presets-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  padding: 8px 2px;
+  max-height: 190px;
+  overflow-y: auto;
+}
+
+.ps-brush-preset-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #1e1e1e;
+  border: 1px solid #333333;
+  border-radius: 3px;
+  padding: 4px 2px;
+  cursor: pointer;
+  gap: 2px;
+  transition: all 0.1s ease;
+}
+
+.ps-brush-preset-card:hover {
+  background: #2a2a2a;
+  border-color: #555555;
+}
+
+.ps-brush-preset-card.active {
+  border: 1px solid #e67e22;
+  /* Matches Photopea / Photoshop CC orange selection border */
+  background: #282828;
+}
+
+.ps-brush-preset-canvas {
+  width: 32px;
+  height: 32px;
+}
+
+.ps-brush-preset-label {
+  font-size: 10px;
+  color: #888888;
+}
+
+.ps-brush-panel-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 4px;
+  font-size: 10px;
+  color: #666666;
+}
+
+/* ========================================================
+   Photoshop CC Toolbar Header & Double-Column Mode
+   ======================================================== */
+.toolbar-header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2px 0 4px 0;
+  border-bottom: 1px solid var(--border-color, #222222);
+  margin-bottom: 2px;
+}
+
+.toolbar-toggle-btn {
+  background: transparent;
+  border: none;
+  color: #888888;
+  cursor: pointer;
+  padding: 2px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  transition: color 0.1s;
+}
+
+.toolbar-toggle-btn:hover {
+  color: #ffffff;
+  background-color: #3e3e3e;
+}
+
+.toolbar-grip {
+  display: flex;
+  gap: 1.5px;
+  margin-top: 2px;
+  padding: 1px 0;
+  cursor: grab;
+}
+
+.toolbar-grip span {
+  display: block;
+  width: 1px;
+  height: 3px;
+  background-color: #555555;
+}
+
+.toolbar-left.double-column {
+  width: 68px;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-start;
+  padding: 4px 2px;
+}
+
+.toolbar-left.double-column .toolbar-header {
+  width: 100%;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 2px 6px 4px 6px;
+}
+
+.toolbar-left.double-column .toolbar-separator {
+  width: 60px;
+}
+
+.toolbar-left.double-column .ps-color-widget {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+/* ========================================================
+   Sketch & Photoshop CC Rulers, Guides & Grid System
+   ======================================================== */
+.ruler-corner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  background-color: #1e1e1e;
+  border-right: 1px solid #2a2a2a;
+  border-bottom: 1px solid #2a2a2a;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  color: #777777;
+  user-select: none;
+  cursor: pointer;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ruler-corner:hover {
+  background-color: #282828;
+  color: #38bdf8;
+}
+
+.ruler-canvas-h {
+  position: absolute;
+  top: 0;
+  left: 20px;
+  height: 20px;
+  z-index: 99;
+  background-color: #1e1e1e;
+  border-bottom: 1px solid #2a2a2a;
+  cursor: default;
+  user-select: none;
+}
+
+.ruler-canvas-v {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  width: 20px;
+  z-index: 99;
+  background-color: #1e1e1e;
+  border-right: 1px solid #2a2a2a;
+  cursor: default;
+  user-select: none;
+}
+
+/* Guides Overlay Canvas */
+.guides-overlay-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 98;
+}
+
+/* Guide Coordinate Tooltip Badge */
+.guide-coord-badge {
+  position: absolute;
+  display: none;
+  padding: 2px 7px;
+  background: rgba(15, 23, 42, 0.9);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 3px;
+  font-size: 11px;
+  font-family: monospace;
+  pointer-events: none;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+}
+
+/* Sketch Floating Quick View Controls Bar (Removed / Hidden) */
+.sketch-view-controls {
+  display: none !important;
+  position: absolute;
+  top: 28px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  background: rgba(30, 30, 30, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 3px 5px;
+  gap: 3px;
+  z-index: 95;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  user-select: none;
+}
+
+.sketch-view-btn {
+  background: transparent;
+  border: none;
+  color: #a3a3a3;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 9px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.12s ease;
+}
+
+.sketch-view-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.sketch-view-btn.active {
+  background: rgba(2, 132, 199, 0.25);
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+/* Square Grid Canvas inside Document Container */
+.grid-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* 12-Column Responsive Layout Grid (Sketch Parity) */
+.layout-grid-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  pointer-events: none;
+  z-index: 51;
+  box-sizing: border-box;
+}
+
+.layout-grid-col {
+  height: 100%;
+  background: rgba(239, 68, 68, 0.1);
+  border-left: 1px solid rgba(239, 68, 68, 0.25);
+  border-right: 1px solid rgba(239, 68, 68, 0.25);
+  box-sizing: border-box;
+}
+
+/* ========================================================
+   Sketch-style Modular & Customizable Tool Options Bar
+   ======================================================== */
+.opt-bar-module {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  padding: 1px 3px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  transition: all 0.12s ease;
+  user-select: none;
+}
+
+.opt-bar-module:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.opt-module-handle {
+  display: none;
+  color: #777;
+  font-size: 11px;
+  cursor: grab;
+  margin-right: 3px;
+  line-height: 1;
+  padding: 0 1px;
+}
+
+.opt-bar-module:hover .opt-module-handle {
+  display: block;
+}
+
+.opt-module-delete-btn {
+  display: none;
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 15px;
+  height: 15px;
+  background: #ef4444;
+  color: #ffffff;
+  border: 1px solid #b91c1c;
+  border-radius: 50%;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 13px;
+  text-align: center;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  z-index: 20;
+}
+
+.opt-bar-module:hover .opt-module-delete-btn {
+  display: block;
+}
+
+/* Customize Mode (When Customize Toolbar dialog is open) */
+.customizing-toolbar .opt-bar-module {
+  border: 1px dashed rgba(2, 132, 199, 0.7) !important;
+  background: rgba(2, 132, 199, 0.1) !important;
+  margin: 0 2px;
+}
+
+.customizing-toolbar .opt-module-handle {
+  display: block !important;
+  color: #38bdf8 !important;
+}
+
+.customizing-toolbar .opt-module-delete-btn {
+  display: block !important;
+}
+
+/* Dragging & Drop Indicators */
+.opt-bar-module.is-dragging {
+  opacity: 0.35;
+  transform: scale(0.97);
+}
+
+.opt-bar-module.drop-before {
+  border-left: 3px solid #38bdf8 !important;
+}
+
+.opt-bar-module.drop-after {
+  border-right: 3px solid #38bdf8 !important;
+}
+
+/* Customize Toolbar Gear Button at Right of Options Bar */
+.btn-options-bar-customize {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #2a2a2a;
+  border: 1px solid #444;
+  color: #aaa;
+  cursor: pointer;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  margin-left: auto;
+  white-space: nowrap;
+  transition: all 0.12s ease;
+}
+
+.btn-options-bar-customize:hover {
+  background: #383838;
+  color: #fff;
+  border-color: #666;
+}
+
+/* Context Menu on Options Bar */
+.opt-context-menu {
+  position: fixed;
+  background: #242424;
+  border: 1px solid #444;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  padding: 4px 0;
+  z-index: 10050;
+  min-width: 170px;
+  font-size: 12px;
+  color: #eee;
+  user-select: none;
+}
+
+.opt-context-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+
+.opt-context-item:hover {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.opt-catalog-card:hover {
+  border-color: #0284c7 !important;
+  background: #262626 !important;
+}
+
+/* Pen & Path Selection tool authentic cursors */
+.cursor-direct-select {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M4 2l12 11.5-5.5.8 3.5 7.7-2.8 1.3-3.5-7.7-4.7 4.4V2z" fill="%23ffffff" stroke="%23000000" stroke-width="1.2"/></svg>') 4 2, default !important;
+}
+
+.cursor-path-select {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M4 2l12 11.5-5.5.8 3.5 7.7-2.8 1.3-3.5-7.7-4.7 4.4V2z" fill="%23000000" stroke="%23ffffff" stroke-width="1.2"/></svg>') 4 2, default !important;
+}
+
+.cursor-convert-point {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 4l7 14h-3.5l-3.5-7.5-3.5 7.5H5l7-14z" fill="%23ffffff" stroke="%23000000" stroke-width="1.2"/></svg>') 12 4, crosshair !important;
+}
+
+/* Photoshop CC Channels Tab Interface */
+.ps-channels-list {
+  background-color: #242424;
+}
+
+.ps-channel-item {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 8px;
+  gap: 6px;
+  border-bottom: 1px solid #282828;
+  background-color: #242424;
+  cursor: pointer;
+  transition: background-color 0.1s;
+  user-select: none;
+}
+
+.ps-channel-item:hover {
+  background-color: #2d2d2d;
+}
+
+.ps-channel-item.active,
+.ps-channel-item.selected {
+  background-color: #383d47;
+  box-shadow: inset 0 0 0 1px #4f5666;
+}
+
+.ps-channel-eye {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #bbb;
+  cursor: pointer;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.ps-channel-eye:hover {
+  background-color: #383838;
+  color: #fff;
+}
+
+.ps-channel-thumb-box {
+  width: 30px;
+  height: 24px;
+  border: 1px solid #111111;
+  border-radius: 1px;
+  background-color: #18181b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ps-channel-thumb-canvas {
+  display: block;
+  width: 30px;
+  height: 24px;
+}
+
+.ps-channel-name {
+  flex: 1;
+  font-size: 13px;
+  font-style: italic;
+  color: #d1d5db;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ps-channel-item.active .ps-channel-name,
+.ps-channel-item.selected .ps-channel-name {
+  color: #ffffff;
+}
+
+.ps-channel-shortcut {
+  font-size: 11px;
+  color: #888888;
+  margin-left: auto;
+  padding-right: 4px;
+  flex-shrink: 0;
+}
+
+.ps-channels-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 0 6px;
+  height: 32px;
+  background-color: #282828;
+  border-top: 1px solid #1e1e1e;
+}
+
+/* ========================================================
+   LIGHT THEME OVERHAUL (Sketch-like crisp light UI)
+   ======================================================== */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* 1. App container & Canvas viewport */
+:root[data-theme="light"] body,
+:root[data-theme="light"] html,
+:root[data-theme="light"] .canvas-viewport {
+  background-color: #f5f5f7 !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .document-container {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Empty Workspace / Canvas Placeholder (Light Theme) */
+:root[data-theme="light"] .empty-workspace-placeholder {
+  background-color: #f5f5f7 !important;
+}
+
+:root[data-theme="light"] .empty-ws-icon {
+  background: rgba(37, 99, 235, 0.08) !important;
+}
+
+:root[data-theme="light"] .empty-ws-icon svg {
+  stroke: #2563eb !important;
+}
+
+:root[data-theme="light"] .empty-ws-title {
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .empty-ws-desc {
+  color: #64748b !important;
+}
+
+:root[data-theme="light"] .empty-ws-btn.primary {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25) !important;
+}
+
+:root[data-theme="light"] .empty-ws-btn.primary:hover {
+  background: #1d4ed8 !important;
+}
+
+:root[data-theme="light"] .empty-ws-btn.secondary {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+:root[data-theme="light"] .empty-ws-btn.secondary:hover {
+  background: #f8fafc !important;
+  border-color: #94a3b8 !important;
+}
+
+:root[data-theme="light"] .empty-ws-dropzone {
+  color: #64748b !important;
+  border: 1px dashed #cbd5e1 !important;
+  background: rgba(255, 255, 255, 0.75) !important;
+}
+
+/* 2. Top Menu Bar */
+:root[data-theme="light"] .menu-bar {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .menu-item {
+  color: #1e293b !important;
+}
+
+:root[data-theme="light"] .menu-item:hover,
+:root[data-theme="light"] .menu-item.active {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .menu-dropdown,
+:root[data-theme="light"] .menu-subdropdown {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+:root[data-theme="light"] .menu-entry {
+  color: #1e293b !important;
+}
+
+:root[data-theme="light"] .menu-entry:hover {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .menu-entry.disabled {
+  color: #94a3b8 !important;
+}
+
+:root[data-theme="light"] .menu-divider {
+  background-color: #e2e8f0 !important;
+}
+
+:root[data-theme="light"] .menu-link-btn,
+:root[data-theme="light"] .menu-icon-btn {
+  color: #64748b !important;
+}
+
+:root[data-theme="light"] .menu-link-btn:hover,
+:root[data-theme="light"] .menu-icon-btn:hover {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+/* 3. Top Tool Options Bar */
+:root[data-theme="light"] .tool-options-bar {
+  background-color: #f8f9fa !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+:root[data-theme="light"] .tool-options-bar .option-label {
+  color: #64748b !important;
+}
+
+:root[data-theme="light"] .tool-options-bar input[type="text"],
+:root[data-theme="light"] .tool-options-bar input[type="number"],
+:root[data-theme="light"] .tool-options-bar select,
+:root[data-theme="light"] .tool-options-bar .ps-select-compact {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .tool-options-bar select option {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .btn-option {
+  background-color: #f1f5f9 !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+:root[data-theme="light"] .btn-option:hover {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .btn-option.active {
+  background-color: #e0e7ff !important;
+  border-color: #3b82f6 !important;
+  color: #1d4ed8 !important;
+}
+
+:root[data-theme="light"] .btn-option.primary,
+:root[data-theme="light"] .btn-primary {
+  background-color: #2563eb !important;
+  border-color: #1d4ed8 !important;
+  color: #ffffff !important;
+}
+
+:root[data-theme="light"] .btn-option.primary:hover,
+:root[data-theme="light"] .btn-primary:hover {
+  background-color: #1d4ed8 !important;
+}
+
+:root[data-theme="light"] .btn-tool-mode-badge {
+  background-color: #f1f5f9 !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+:root[data-theme="light"] .btn-brush-picker-trigger {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+:root[data-theme="light"] .btn-brush-picker-trigger:hover {
+  background: #f1f5f9 !important;
+}
+
+:root[data-theme="light"] .ps-boolean-group {
+  background-color: #f1f5f9 !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+:root[data-theme="light"] .btn-boolean {
+  color: #4b5563 !important;
+}
+
+:root[data-theme="light"] .btn-boolean:hover {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .btn-boolean.active {
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+}
+
+:root[data-theme="light"] #opt-ft-commit {
+  background: #f1f5f9 !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #16a34a !important;
+}
+
+:root[data-theme="light"] #opt-ft-cancel {
+  background: #f1f5f9 !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #dc2626 !important;
+}
+
+:root[data-theme="light"] .shape-color-btn,
+:root[data-theme="light"] .ps-swatch-btn,
+:root[data-theme="light"] .btn-aspect-lock {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .shape-color-btn:hover,
+:root[data-theme="light"] .ps-swatch-btn:hover,
+:root[data-theme="light"] .btn-aspect-lock:hover {
+  background: #f1f5f9 !important;
+  border-color: #0284c7 !important;
+}
+
+:root[data-theme="light"] .btn-aspect-lock.active {
+  background: #0284c7 !important;
+  border-color: #0284c7 !important;
+  color: #ffffff !important;
+}
+
+:root[data-theme="light"] .shape-swatch-box {
+  border: 1px solid rgba(0, 0, 0, 0.25) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) !important;
+}
+
+:root[data-theme="light"] .ps-shape-swatch-popover {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #0f172a !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+}
+
+:root[data-theme="light"] .ps-align-group {
+  background-color: #f1f5f9 !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+:root[data-theme="light"] .btn-align-icon {
+  color: #4b5563 !important;
+}
+
+:root[data-theme="light"] .btn-align-icon:hover {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] #btn-align-target-toggle {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #4b5563 !important;
+}
+
+:root[data-theme="light"] #btn-align-target-toggle:hover {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] #btn-align-target-toggle.active {
+  background-color: #e0f2fe !important;
+  border-color: #0284c7 !important;
+  color: #0284c7 !important;
+}
+
+:root[data-theme="light"] .ps-align-more-panel {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #0f172a !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+}
+
+:root[data-theme="light"] .ps-align-more-item:hover {
+  background: #f1f5f9 !important;
+  color: #0284c7 !important;
+}
+
+:root[data-theme="light"] .ps-align-more-divider {
+  background: #e2e8f0 !important;
+}
+
+/* 4. Document Tabs Bar */
+:root[data-theme="light"] .doc-tabs-bar {
+  background-color: #f1f5f9 !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+:root[data-theme="light"] .doc-tab {
+  background-color: #e2e8f0 !important;
+  border: 1px solid #cbd5e1 !important;
+  border-bottom: none !important;
+  color: #475569 !important;
+}
+
+:root[data-theme="light"] .doc-tab:hover {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .doc-tab.active {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  border-bottom-color: #ffffff !important;
+  color: #0f172a !important;
+  font-weight: 600 !important;
+}
+
+:root[data-theme="light"] .doc-tab-close {
+  color: #64748b !important;
+}
+
+:root[data-theme="light"] .doc-tab-close:hover {
+  background-color: #fee2e2 !important;
+  color: #ef4444 !important;
+}
+
+/* 5. Left Toolbox */
+:root[data-theme="light"] .toolbar-left {
+  background-color: #ffffff !important;
+  border-right: 1px solid #e5e7eb !important;
+}
+
+:root[data-theme="light"] .toolbar-header {
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+:root[data-theme="light"] .toolbar-toggle-btn {
+  color: #64748b !important;
+}
+
+:root[data-theme="light"] .toolbar-toggle-btn:hover {
+  color: #111827 !important;
+  background-color: #f3f4f6 !important;
+}
+
+:root[data-theme="light"] .toolbar-grip span {
+  background-color: #cbd5e1 !important;
+}
+
+:root[data-theme="light"] .toolbar-separator {
+  background-color: #e5e7eb !important;
+}
+
+:root[data-theme="light"] .ps-color-swap {
+  color: #64748b !important;
+}
+
+:root[data-theme="light"] .ps-color-swap:hover {
+  color: #111827 !important;
+}
+
+:root[data-theme="light"] .ps-color-default .mini-white {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+}
+
+:root[data-theme="light"] .tool-btn {
+  color: #374151 !important;
+}
+
+:root[data-theme="light"] .tool-btn:hover {
+  background-color: #f3f4f6 !important;
+  color: #111827 !important;
+}
+
+:root[data-theme="light"] .tool-btn.active {
+  background-color: #e0e7ff !important;
+  border-left: 2.5px solid #2563eb !important;
+  color: #1d4ed8 !important;
+}
+
+:root[data-theme="light"] .tool-expand-arrow {
+  border-color: transparent transparent #9ca3af transparent !important;
+}
+
+:root[data-theme="light"] .tool-btn:hover .tool-expand-arrow,
+:root[data-theme="light"] .tool-btn.active .tool-expand-arrow {
+  border-color: transparent transparent #2563eb transparent !important;
+}
+
+:root[data-theme="light"] .ps-color-swatch {
+  border-color: #cbd5e1 !important;
+}
+
+:root[data-theme="light"] .ps-subtool-flyout {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+}
+
+:root[data-theme="light"] .ps-subtool-flyout .subtool-item {
+  color: #374151 !important;
+}
+
+:root[data-theme="light"] .ps-subtool-flyout .subtool-item:hover {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .ps-subtool-flyout .subtool-item.active {
+  background-color: #e0e7ff !important;
+  color: #1d4ed8 !important;
+}
+
+/* 6. Right Sidebar & Icon Rail */
+:root[data-theme="light"] .right-sidebar {
+  background-color: #ffffff !important;
+  border-left: 1px solid #e5e7eb !important;
+}
+
+:root[data-theme="light"] .ps-icon-rail {
+  background-color: #f8f9fa !important;
+  border-right: 1px solid #e5e7eb !important;
+}
+
+:root[data-theme="light"] .rail-btn {
+  color: #4b5563 !important;
+}
+
+:root[data-theme="light"] .rail-btn:hover {
+  background-color: #f3f4f6 !important;
+  color: #111827 !important;
+}
+
+:root[data-theme="light"] .rail-btn.active {
+  background-color: #e0e7ff !important;
+  color: #2563eb !important;
+  box-shadow: inset 0 0 0 1px #bfdbfe !important;
+}
+
+:root[data-theme="light"] .rail-separator {
+  background-color: #e5e7eb !important;
+}
+
+/* 7. Right Drawers */
+:root[data-theme="light"] .ps-drawer-container {
+  background-color: #ffffff !important;
+  border-right: 1px solid #e5e7eb !important;
+  box-shadow: 6px 0 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+:root[data-theme="light"] .ps-drawer-header {
+  background-color: #f3f4f6 !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+:root[data-theme="light"] .ps-drawer-title {
+  color: #1e293b !important;
+}
+
+:root[data-theme="light"] .ps-drawer-close {
+  color: #64748b !important;
+}
+
+:root[data-theme="light"] .ps-drawer-close:hover {
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .ps-drawer-body {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+}
+
+:root[data-theme="light"] .ps-drawer-section {
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+:root[data-theme="light"] .ps-drawer-section-title {
+  color: #0284c7 !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+:root[data-theme="light"] .ps-drawer-tab {
+  background: #f3f4f6 !important;
+  color: #64748b !important;
+  border-right: 1px solid #e5e7eb !important;
+}
+
+:root[data-theme="light"] .ps-drawer-tab:hover {
+  background: #e5e7eb !important;
+  color: #1e293b !important;
+}
+
+:root[data-theme="light"] .ps-drawer-tab.active {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-bottom: 2px solid #2563eb !important;
+}
+
+:root[data-theme="light"] .ps-drawer-container input[type="text"],
+:root[data-theme="light"] .ps-drawer-container input[type="number"],
+:root[data-theme="light"] .ps-drawer-container select {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .ps-prop-label {
+  color: #64748b !important;
+}
+
+:root[data-theme="light"] .ps-prop-val,
+:root[data-theme="light"] [id^="info-val-"] {
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .ps-prop-field {
+  background-color: #f1f5f9 !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+:root[data-theme="light"] .ps-adjust-card {
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+:root[data-theme="light"] .ps-adjust-card:hover {
+  background-color: #e0e7ff !important;
+  border-color: #3b82f6 !important;
+  color: #1d4ed8 !important;
+}
+
+:root[data-theme="light"] .cd-combo-wrap,
+:root[data-theme="light"] .pd-combo-wrap {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+:root[data-theme="light"] .cd-combo-input,
+:root[data-theme="light"] .pd-combo-input {
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .cd-btn,
+:root[data-theme="light"] .pd-btn {
+  background: #f1f5f9 !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #475569 !important;
+}
+
+:root[data-theme="light"] .cd-btn:hover,
+:root[data-theme="light"] .pd-btn:hover {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .cd-btn.active,
+:root[data-theme="light"] .pd-btn.active {
+  background: #e0e7ff !important;
+  border-color: #3b82f6 !important;
+  color: #1d4ed8 !important;
+}
+
+:root[data-theme="light"] #css-export-code {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #0284c7 !important;
+}
+
+/* 8. Docked Panels Container (History, Swatches, Layers, Channels, Paths) */
+:root[data-theme="light"] .ps-docked-container {
+  background-color: #ffffff !important;
+}
+
+:root[data-theme="light"] .ps-panel-group.top-group {
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+:root[data-theme="light"] .ps-group-header {
+  background-color: #f8f9fa !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+:root[data-theme="light"] .ps-group-tab {
+  color: #64748b !important;
+}
+
+:root[data-theme="light"] .ps-group-tab:hover {
+  color: #1e293b !important;
+}
+
+:root[data-theme="light"] .ps-group-tab.active {
+  color: #0f172a !important;
+  border-bottom-color: #2563eb !important;
+  background-color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+:root[data-theme="light"] .ps-history-list {
+  background-color: #ffffff !important;
+}
+
+:root[data-theme="light"] .ps-history-item {
+  color: #334155 !important;
+}
+
+:root[data-theme="light"] .ps-history-item:hover {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .ps-history-item.active {
+  background-color: #e0e7ff !important;
+  border-left-color: #2563eb !important;
+  color: #1e40af !important;
+  font-weight: 600 !important;
+}
+
+:root[data-theme="light"] .ps-swatches-grid {
+  background-color: #ffffff !important;
+}
+
+:root[data-theme="light"] .ps-swatch-cell {
+  border: 1px solid #e2e8f0 !important;
+}
+
+/* Layers / Channels / Paths */
+:root[data-theme="light"] .ps-layers-tabs {
+  background-color: #f8f9fa !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+:root[data-theme="light"] .ps-panel-tab {
+  color: #64748b !important;
+}
+
+:root[data-theme="light"] .ps-panel-tab:hover {
+  color: #1e293b !important;
+}
+
+:root[data-theme="light"] .ps-panel-tab.active {
+  color: #0f172a !important;
+  font-weight: 600 !important;
+  border-bottom: 2px solid #2563eb !important;
+}
+
+:root[data-theme="light"] .ps-layers-filter-bar {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  color: #334155 !important;
+}
+
+:root[data-theme="light"] .filter-icon-btn {
+  color: #64748b !important;
+}
+
+:root[data-theme="light"] .filter-icon-btn:hover,
+:root[data-theme="light"] .filter-icon-btn.active {
+  color: #0f172a !important;
+  background-color: #e2e8f0 !important;
+}
+
+:root[data-theme="light"] .ps-layers-mode-row,
+:root[data-theme="light"] .ps-layers-lock-row {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+}
+
+:root[data-theme="light"] .ps-select-blend {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+:root[data-theme="light"] .ps-input-field input[type="number"] {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .lock-btn {
+  color: #64748b !important;
+}
+
+:root[data-theme="light"] .lock-btn:hover {
+  color: #0f172a !important;
+  background-color: #f1f5f9 !important;
+}
+
+:root[data-theme="light"] .lock-btn.active {
+  color: #2563eb !important;
+  background-color: #e0e7ff !important;
+}
+
+:root[data-theme="light"] .ps-layer-list {
+  background-color: #ffffff !important;
+}
+
+:root[data-theme="light"] .ps-layer-row {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  color: #1e293b !important;
+}
+
+:root[data-theme="light"] .ps-layer-row:hover {
+  background-color: #f8fafc !important;
+}
+
+:root[data-theme="light"] .ps-layer-row.selected {
+  background-color: #e0e7ff !important;
+  box-shadow: inset 0 0 0 1px #c7d2fe !important;
+  color: #1e40af !important;
+}
+
+:root[data-theme="light"] .ps-layer-row.selected:hover {
+  background-color: #dbeafe !important;
+}
+
+:root[data-theme="light"] .ps-layer-row.clipped-layer {
+  background-color: #f8fafc !important;
+}
+
+:root[data-theme="light"] .ps-artboard-row {
+  background-color: #f1f5f9 !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  border-top: 1px solid #e2e8f0 !important;
+  color: #334155 !important;
+}
+
+:root[data-theme="light"] .ps-artboard-row:hover {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .ps-artboard-row.active-artboard {
+  background-color: #dbeafe !important;
+  border-left: 3px solid #0284c7 !important;
+  color: #0284c7 !important;
+}
+
+:root[data-theme="light"] .ps-artboard-row .ps-artboard-dim {
+  color: #64748b !important;
+}
+
+:root[data-theme="light"] .ps-artboard-empty-row {
+  background-color: #f8fafc !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  color: #64748b !important;
+}
+
+:root[data-theme="light"] .ps-artboard-empty-row:hover {
+  background-color: #f1f5f9 !important;
+  color: #334155 !important;
+}
+
+:root[data-theme="light"] .ps-layer-artboard-tag {
+  background-color: #e0f2fe !important;
+  border: 1px solid #bae6fd !important;
+  color: #0369a1 !important;
+}
+
+:root[data-theme="light"] .ps-layer-title {
+  color: #1e293b !important;
+}
+
+:root[data-theme="light"] .ps-layer-row.selected .ps-layer-title {
+  color: #1e40af !important;
+}
+
+:root[data-theme="light"] .ps-layer-eye {
+  color: #64748b !important;
+}
+
+:root[data-theme="light"] .ps-layer-eye:hover {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .ps-layer-fx-badge {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #475569 !important;
+}
+
+:root[data-theme="light"] .ps-layer-lock-badge {
+  color: #64748b !important;
+}
+
+:root[data-theme="light"] .ps-mask-thumb-box {
+  border: 1px solid #cbd5e1 !important;
+}
+
+:root[data-theme="light"] .ps-mask-link {
+  color: #64748b !important;
+}
+
+:root[data-theme="light"] .ps-fx-row {
+  color: #64748b !important;
+}
+
+:root[data-theme="light"] .ps-fx-row:hover {
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .ps-history-icon {
+  border-color: #94a3b8 !important;
+}
+
+:root[data-theme="light"] .ps-history-item.active .ps-history-icon {
+  border-color: #2563eb !important;
+  background: #2563eb !important;
+}
+
+:root[data-theme="light"] .ps-layer-thumb-box {
+  border: 1px solid #cbd5e1 !important;
+}
+
+:root[data-theme="light"] .ps-layer-thumb-box.active-target {
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 1.5px #2563eb !important;
+}
+
+:root[data-theme="light"] .ps-layers-footer {
+  background-color: #f8f9fa !important;
+  border-top: 1px solid #e5e7eb !important;
+}
+
+:root[data-theme="light"] .ps-footer-btn {
+  color: #64748b !important;
+}
+
+:root[data-theme="light"] .ps-footer-btn:hover {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+/* Channels & Paths */
+:root[data-theme="light"] .ps-channels-list,
+:root[data-theme="light"] .ps-paths-list,
+:root[data-theme="light"] #channel-items-container,
+:root[data-theme="light"] #path-items-container {
+  background-color: #ffffff !important;
+}
+
+:root[data-theme="light"] .ps-channel-item,
+:root[data-theme="light"] .ps-path-item {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  color: #1e293b !important;
+}
+
+:root[data-theme="light"] .ps-channel-item:hover,
+:root[data-theme="light"] .ps-path-item:hover {
+  background-color: #f8fafc !important;
+}
+
+:root[data-theme="light"] .ps-channel-item.active,
+:root[data-theme="light"] .ps-channel-item.selected,
+:root[data-theme="light"] .ps-path-item.active,
+:root[data-theme="light"] .ps-path-item.selected {
+  background-color: #e0e7ff !important;
+  box-shadow: inset 0 0 0 1px #c7d2fe !important;
+  color: #1e40af !important;
+}
+
+:root[data-theme="light"] .ps-channel-name {
+  color: #1e293b !important;
+}
+
+:root[data-theme="light"] .ps-channel-item.active .ps-channel-name,
+:root[data-theme="light"] .ps-channel-item.selected .ps-channel-name {
+  color: #1e40af !important;
+}
+
+:root[data-theme="light"] .ps-channels-footer,
+:root[data-theme="light"] .ps-paths-footer {
+  background-color: #f8f9fa !important;
+  border-top: 1px solid #e5e7eb !important;
+}
+
+/* 9. Modals & Dialogs */
+:root[data-theme="light"] .modal-card,
+:root[data-theme="light"] .modal-box,
+:root[data-theme="light"] .ps-modal-dialog,
+:root[data-theme="light"] #ps-layer-style-dialog,
+:root[data-theme="light"] .ps-adj-dialog,
+:root[data-theme="light"] .ps-modal-shape,
+:root[data-theme="light"] .ps-modal-newdoc,
+:root[data-theme="light"] .ps-newdoc-dialog,
+:root[data-theme="light"] .ps-picker-window,
+:root[data-theme="light"] .cascade-window {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15) !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .modal-header,
+:root[data-theme="light"] .ps-modal-header,
+:root[data-theme="light"] #ps-layer-style-header,
+:root[data-theme="light"] .ps-adj-header,
+:root[data-theme="light"] .ps-newdoc-header,
+:root[data-theme="light"] .ps-picker-header,
+:root[data-theme="light"] .cascade-window-header {
+  background-color: #f8f9fa !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .modal-footer,
+:root[data-theme="light"] .ps-modal-footer,
+:root[data-theme="light"] .ps-details-footer {
+  background-color: #f8f9fa !important;
+  border-top: 1px solid #e2e8f0 !important;
+}
+
+:root[data-theme="light"] .modal-close-btn,
+:root[data-theme="light"] .modal-close,
+:root[data-theme="light"] #btn-close-style,
+:root[data-theme="light"] .ps-adj-close,
+:root[data-theme="light"] .ps-picker-close-btn,
+:root[data-theme="light"] .ps-newdoc-close-btn {
+  color: #64748b !important;
+}
+
+:root[data-theme="light"] .modal-close-btn:hover,
+:root[data-theme="light"] .modal-close:hover,
+:root[data-theme="light"] #btn-close-style:hover,
+:root[data-theme="light"] .ps-adj-close:hover,
+:root[data-theme="light"] .ps-picker-close-btn:hover,
+:root[data-theme="light"] .ps-newdoc-close-btn:hover {
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .opt-catalog-card {
+  background-color: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+}
+
+:root[data-theme="light"] .opt-catalog-card.active {
+  background-color: #e0f2fe !important;
+  border-color: #0284c7 !important;
+}
+
+:root[data-theme="light"] .sketch-tab-btn {
+  color: #64748b !important;
+}
+
+:root[data-theme="light"] .sketch-tab-btn.active {
+  color: #0284c7 !important;
+  border-bottom-color: #0284c7 !important;
+}
+
+:root[data-theme="light"] .filter-card-btn {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+
+:root[data-theme="light"] .filter-card-btn:hover {
+  background-color: #e2e8f0 !important;
+  border-color: #0284c7 !important;
+}
+
+:root[data-theme="light"] .ps-adj-btn {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #1e293b !important;
+}
+
+:root[data-theme="light"] .ps-adj-btn:hover {
+  background-color: #e2e8f0 !important;
+  border-color: #94a3b8 !important;
+}
+
+:root[data-theme="light"] .ps-adj-num-input,
+:root[data-theme="light"] .ps-adj-select {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .ps-newdoc-gallery {
+  background-color: #f8fafc !important;
+  border-right: 1px solid #e2e8f0 !important;
+}
+
+:root[data-theme="light"] .ps-newdoc-nav {
+  background-color: #f1f5f9 !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+:root[data-theme="light"] .ps-preset-card {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+:root[data-theme="light"] .ps-preset-card:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #3b82f6 !important;
+}
+
+:root[data-theme="light"] .ps-picker-body {
+  background-color: #ffffff !important;
+}
+
+:root[data-theme="light"] .ps-picker-btn {
+  background-color: #f1f5f9 !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+:root[data-theme="light"] .ps-picker-field input {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .ps-picker-field input:focus {
+  border-color: #2563eb !important;
+  background-color: #ffffff !important;
+}
+
+/* 10. Rulers */
+:root[data-theme="light"] .ruler-corner,
+:root[data-theme="light"] .ruler-canvas-h,
+:root[data-theme="light"] .ruler-canvas-v {
+  background-color: #f8f9fa !important;
+  border-color: #e2e8f0 !important;
+  color: #64748b !important;
+}
+
+/* 11. Context Menus, Floating HUDs & Brush Picker */
+:root[data-theme="light"] .ps-context-menu {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+  color: #1e293b !important;
+}
+
+:root[data-theme="light"] .ps-context-menu .menu-entry {
+  color: #1e293b !important;
+}
+
+:root[data-theme="light"] .ps-context-menu .menu-entry:hover {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .ps-context-menu .menu-divider {
+  background-color: #e2e8f0 !important;
+}
+
+:root[data-theme="light"] .ps-tool-hud,
+:root[data-theme="light"] .ps-canvas-text-hud {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12) !important;
+  color: #1e293b !important;
+}
+
+:root[data-theme="light"] .ps-hud-header {
+  background-color: #f8f9fa !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  color: #0284c7 !important;
+}
+
+:root[data-theme="light"] .ps-brush-picker-panel {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12) !important;
+  color: #1e293b !important;
+}
+
+:root[data-theme="light"] .ps-brush-widget-col {
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+:root[data-theme="light"] .ps-brush-toggle-btn {
+  background-color: #f1f5f9 !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #475569 !important;
+}
+
+:root[data-theme="light"] .ps-brush-toggle-btn.active {
+  background-color: #2563eb !important;
+  border-color: #1d4ed8 !important;
+  color: #ffffff !important;
+}
+
+:root[data-theme="light"] .ps-brush-val-box {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .ps-brush-preset-card {
+  background-color: #ffffff !important;
+  border: 1px solid #f1f5f9 !important;
+  color: #1e293b !important;
+}
+
+:root[data-theme="light"] .ps-brush-preset-card:hover {
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+}
+
+:root[data-theme="light"] .ps-brush-preset-card.active {
+  background-color: #e0e7ff !important;
+  border-color: #3b82f6 !important;
+  color: #1d4ed8 !important;
+}
+
+:root[data-theme="light"] .ps-brush-panel-footer {
+  background-color: #f8f9fa !important;
+  border-top: 1px solid #e2e8f0 !important;
+}
+
+
+/* ========================================================
+   Photoshop CC Layer Styles & Effects Modal and Badges
+   ======================================================== */
+.ps-layer-fx-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 3px;
+  padding: 0 4px;
+  height: 16px;
+  line-height: 14px;
+  margin-left: auto;
+  margin-right: 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.1s ease;
+}
+
+.ps-layer-fx-badge:hover {
+  background: rgba(56, 189, 248, 0.3);
+  color: #ffffff;
+  border-color: #38bdf8;
+}
+
+.ps-layer-fx-tree {
+  display: flex;
+  flex-direction: column;
+  background: #1c1c1e;
+  border-bottom: 1px solid #282828;
+  padding: 2px 0 2px 28px;
+  user-select: none;
+}
+
+.ps-layer-fx-tree.collapsed {
+  display: none;
+}
+
+.ps-fx-row {
+  display: flex;
+  align-items: center;
+  height: 22px;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 11px;
+  color: #94a3b8;
+  transition: color 0.1s;
+}
+
+.ps-fx-row:hover {
+  color: #e2e8f0;
+}
+
+.ps-fx-row.ps-fx-sub {
+  padding-left: 14px;
+  height: 20px;
+}
+
+.ps-fx-master-eye,
+.ps-fx-sub-eye {
+  font-size: 11px;
+  cursor: pointer;
+  user-select: none;
+}
+
+#ps-layer-style-modal input[type="range"] {
+  height: 4px;
+  border-radius: 2px;
+  background: #333338;
+}
+
+#ps-layer-style-modal select:focus,
+#ps-layer-style-modal input[type="text"]:focus {
+  outline: 1px solid #0284c7;
+  border-color: #0284c7;
+}
+
+#style-modal-tabs::-webkit-scrollbar,
+#style-modal-controls::-webkit-scrollbar {
+  width: 5px;
+}
+
+#style-modal-tabs::-webkit-scrollbar-thumb,
+#style-modal-controls::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 3px;
+}

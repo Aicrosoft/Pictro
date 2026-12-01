@@ -1,0 +1,21 @@
+{
+  "name": "Pictro - 桌面图像设计与轻量修图",
+  "short_name": "Pictro",
+  "description": "完全离线、零外部依赖的桌面级轻量专业图像设计与图层编辑工具",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#18181b",
+  "theme_color": "#0ea5e9",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
